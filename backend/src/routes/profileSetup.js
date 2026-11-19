@@ -16,14 +16,27 @@ const { requireAuth } = require('../middleware/auth');
 // Compulsory subjects are always included automatically; students then choose
 // 2–3 optional subjects, for a total of 5–6 subjects.
 const COMPULSORY = ['Use of English', 'Mathematics', 'General Knowledge'];
+
+// JUPEB is an A-level programme: candidates sit a 3-subject combination plus a
+// compulsory General Paper (Use of English). PROVISIONAL default below — General
+// Paper locked, choose exactly 3 academic subjects. Change COUNT/LOCKED here (and
+// the mirror in public/profile-setup.html) if the final model uses fixed
+// stream combinations (PCB / PCM / Arts / Commercial) instead of free choice.
+const JUPEB_COMPULSORY = ['Use of English'];
+
 const LOCKED = {
   unilag: COMPULSORY,
   oau:    COMPULSORY,
+  jupeb:  JUPEB_COMPULSORY,
 };
 const COUNT = {
   unilag: { min: 2, max: 3 },
   oau:    { min: 2, max: 3 },
+  jupeb:  { min: 3, max: 3 },
 };
+
+// Exams the profile-setup flow accepts.
+const VALID_EXAMS = ['unilag', 'oau', 'jupeb'];
 
 // Corrected canonical elective names (exact DB spellings). Used only as a
 // fallback if the live subject query returns nothing for a category (e.g. a
@@ -63,9 +76,9 @@ router.post('/profile-setup', requireAuth, async (req, res, next) => {
     const userId = req.user.id;
 
     // ── 1. Validate examFocus ──
-    if (!examFocus || !['unilag', 'oau'].includes(examFocus)) {
+    if (!examFocus || !VALID_EXAMS.includes(examFocus)) {
       return res.status(400).json({
-        error: 'Exam focus must be either "unilag" or "oau".',
+        error: `Exam focus must be one of: ${VALID_EXAMS.join(', ')}.`,
       });
     }
 
