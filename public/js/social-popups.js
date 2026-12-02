@@ -67,31 +67,38 @@
 
   // ---- Styles ----
   var css = '' +
-    '#pz-social-pop{position:fixed;right:20px;bottom:24px;z-index:9000;width:320px;max-width:calc(100vw - 32px);' +
-      'font-family:Inter,system-ui,-apple-system,sans-serif;transform:translateY(20px);opacity:0;' +
-      'transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s ease;pointer-events:none}' +
-    '#pz-social-pop.show{transform:translateY(0);opacity:1;pointer-events:auto}' +
-    '#pz-social-pop .pz-card{position:relative;display:flex;gap:13px;align-items:flex-start;' +
-      'background:#fff;border:1px solid #E4E1DC;border-radius:16px;padding:16px 16px 15px;' +
-      'box-shadow:0 12px 40px rgba(11,31,58,.22)}' +
-    '#pz-social-pop .pz-ic{flex-shrink:0;width:42px;height:42px;border-radius:12px;display:flex;' +
-      'align-items:center;justify-content:center;color:#fff}' +
-    '#pz-social-pop .pz-ic svg{width:22px;height:22px}' +
-    '#pz-social-pop .pz-body{flex:1;min-width:0;padding-right:14px}' +
-    '#pz-social-pop .pz-title{font-size:14px;font-weight:700;color:#0B1F3A;line-height:1.3;margin:1px 0 3px}' +
-    '#pz-social-pop .pz-sub{font-size:12px;color:#5C5854;line-height:1.45;margin:0 0 11px}' +
-    '#pz-social-pop .pz-cta{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;' +
-      'color:#fff;text-decoration:none;padding:8px 14px;border-radius:9px;transition:filter .18s,transform .18s}' +
-    '#pz-social-pop .pz-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}' +
-    '#pz-social-pop .pz-cta svg{width:13px;height:13px}' +
-    '#pz-social-pop .pz-x{position:absolute;top:9px;right:9px;width:26px;height:26px;border:none;background:transparent;' +
-      'color:#9B9790;cursor:pointer;border-radius:7px;display:flex;align-items:center;justify-content:center;' +
+    '#pz-social-pop{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;' +
+      'padding:20px;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,sans-serif;' +
+      'background:rgba(8,18,32,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);' +
+      'opacity:0;transition:opacity .3s ease;pointer-events:none}' +
+    '#pz-social-pop.show{opacity:1;pointer-events:auto}' +
+    '#pz-social-pop .pz-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;' +
+      'width:460px;max-width:100%;box-sizing:border-box;background:#fff;border:1px solid #E4E1DC;border-radius:22px;' +
+      'padding:40px 38px 30px;box-shadow:0 30px 90px rgba(8,18,32,.45);transform:scale(.92) translateY(10px);opacity:0;' +
+      'transition:transform .42s cubic-bezier(.16,1,.3,1),opacity .35s ease}' +
+    '#pz-social-pop.show .pz-card{transform:scale(1) translateY(0);opacity:1}' +
+    '#pz-social-pop .pz-ic{flex-shrink:0;width:76px;height:76px;border-radius:20px;display:flex;' +
+      'align-items:center;justify-content:center;color:#fff;margin-bottom:20px;box-shadow:0 10px 26px rgba(8,18,32,.18)}' +
+    '#pz-social-pop .pz-ic svg{width:40px;height:40px}' +
+    '#pz-social-pop .pz-body{width:100%}' +
+    '#pz-social-pop .pz-title{font-family:"DM Serif Display",Georgia,serif;font-size:25px;font-weight:400;' +
+      'color:#0B1F3A;line-height:1.2;margin:0 0 9px;letter-spacing:-.01em}' +
+    '#pz-social-pop .pz-sub{font-size:15px;color:#5C5854;line-height:1.5;margin:0 auto 24px;max-width:34ch}' +
+    '#pz-social-pop .pz-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15.5px;' +
+      'font-weight:700;color:#fff;text-decoration:none;padding:14px 30px;border-radius:12px;width:100%;box-sizing:border-box;' +
+      'transition:filter .18s,transform .18s}' +
+    '#pz-social-pop .pz-cta:hover{filter:brightness(1.08);transform:translateY(-2px)}' +
+    '#pz-social-pop .pz-cta svg{width:16px;height:16px}' +
+    '#pz-social-pop .pz-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border:none;background:transparent;' +
+      'color:#9B9790;cursor:pointer;border-radius:9px;display:flex;align-items:center;justify-content:center;' +
       'transition:background .15s,color .15s}' +
     '#pz-social-pop .pz-x:hover{background:#F5F4F1;color:#2E2C29}' +
-    '#pz-social-pop .pz-mute{display:block;margin-top:9px;font-size:10.5px;color:#9B9790;background:none;border:none;' +
+    '#pz-social-pop .pz-x svg{width:19px;height:19px}' +
+    '#pz-social-pop .pz-mute{display:block;margin:16px auto 0;font-size:12px;color:#9B9790;background:none;border:none;' +
       'cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}' +
     '#pz-social-pop .pz-mute:hover{color:#5C5854}' +
-    '@media (max-width:640px){#pz-social-pop{right:12px;left:12px;bottom:80px;width:auto}}' +
+    '@media (max-width:640px){#pz-social-pop .pz-card{padding:34px 24px 26px;border-radius:20px}' +
+      '#pz-social-pop .pz-title{font-size:22px}#pz-social-pop .pz-sub{font-size:14px}}' +
     // dark mode (applied via a shared [dark] body class so it matches either theme hook)
     '.pz-dark #pz-social-pop .pz-card{background:#132c52;border-color:rgba(255,255,255,.12);box-shadow:0 12px 40px rgba(0,0,0,.5)}' +
     '.pz-dark #pz-social-pop .pz-title{color:#fff}' +
@@ -182,6 +189,7 @@
   wrap.querySelector('.pz-x').addEventListener('click', hide);
   wrap.querySelector('.pz-mute').addEventListener('click', mute);
   elCta.addEventListener('click', hide); // dismiss once they engage
+  wrap.addEventListener('click', function (e) { if (e.target === wrap) hide(); }); // backdrop click
 
   // Keep popup theme in sync with the page (data-theme attr or OS preference)
   var mqDark = null;
