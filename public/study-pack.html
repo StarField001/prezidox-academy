@@ -4,19 +4,19 @@
   <meta charset="UTF-8"/>
   <script>(function(){try{var t=localStorage.getItem('pzTheme');var d=t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);if(d)document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Study Pack — Prezidox (coming soon)</title>
-  <meta name="description" content="Study Pack: Everything you need to pass your courses. Part of Prezidox, Nigeria's all-in-one student success platform. Coming soon."/>
+  <title>Study Pack — Prezidox</title>
+  <meta name="description" content="Study Pack: Everything you need to pass your courses. Part of Prezidox, Nigeria's all-in-one student success platform."/>
   <link rel="icon" href="/favicon.ico" sizes="48x48"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
-    :root{--navy:#0B1F3A;--navy-mid:#132c52;--navy-deep:#081729;--ink:#0B1F3A;--gold:#E5A100;--gold-bright:#F5B800;--gold-deep:#C48900;--gold-pale:#FFF8E6;--white:#fff;--surface:#fff;--off-white:#F9F8F5;--gray-50:#F5F4F1;--gray-100:#ECEAE5;--gray-200:#D8D5CE;--gray-400:#9B9790;--gray-600:#5C5854;--gray-800:#2E2C29;--border:#E4E1DC;--font-display:'DM Serif Display',Georgia,serif;--font-body:'Inter',system-ui,sans-serif;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-full:9999px;--shadow-md:0 4px 20px rgba(11,31,58,.1)}
+    :root{--navy:#0B1F3A;--navy-mid:#132c52;--navy-deep:#081729;--ink:#0B1F3A;--gold:#E5A100;--gold-bright:#F5B800;--gold-deep:#C48900;--gold-pale:#FFF8E6;--white:#fff;--surface:#fff;--off-white:#F9F8F5;--gray-50:#F5F4F1;--gray-100:#ECEAE5;--gray-200:#D8D5CE;--gray-400:#9B9790;--gray-600:#5C5854;--gray-800:#2E2C29;--border:#E4E1DC;--green:#18A34A;--red:#DC2626;--font-display:'DM Serif Display',Georgia,serif;--font-body:'Inter',system-ui,sans-serif;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-full:9999px;--shadow-sm:0 2px 8px rgba(11,31,58,.08);--shadow-md:0 4px 20px rgba(11,31,58,.1)}
     *{margin:0;padding:0;box-sizing:border-box}
     body{font-family:var(--font-body);background:var(--off-white);color:var(--gray-800);line-height:1.6;-webkit-font-smoothing:antialiased}
     a{text-decoration:none;color:inherit}
-    .wrap{max-width:1000px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
     .nav{position:sticky;top:0;z-index:50;background:rgba(11,31,58,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
     .nav-in{max-width:1120px;margin:0 auto;padding:14px clamp(1.25rem,4vw,2.5rem);display:flex;align-items:center;justify-content:space-between}
     .brand{display:flex;align-items:center;gap:10px}
@@ -26,26 +26,47 @@
     .nav-back{color:rgba(255,255,255,.8);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
     .nav-back:hover{color:#fff}
     .theme-toggle{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);cursor:pointer}
-    .hero{background:linear-gradient(165deg,var(--navy),var(--navy-mid));color:#fff;padding:clamp(56px,10vw,110px) 0 clamp(48px,8vw,84px);position:relative;overflow:hidden}
+    .hero{background:linear-gradient(165deg,var(--navy),var(--navy-mid));color:#fff;padding:clamp(52px,9vw,96px) 0 clamp(44px,7vw,72px);position:relative;overflow:hidden}
     .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 80% 10%,rgba(30,63,110,.5),transparent 65%)}
     .hero .wrap{position:relative;z-index:1}
-    .hero-top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+    .hero-top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
     .hero-ic{width:56px;height:56px;border-radius:14px;background:rgba(229,161,0,.14);border:1px solid rgba(229,161,0,.35);color:var(--gold-bright);display:flex;align-items:center;justify-content:center}
     .hero-ic svg{width:28px;height:28px}
     .badge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-bright);background:rgba(229,161,0,.12);border:1px solid rgba(229,161,0,.4);padding:6px 13px;border-radius:var(--r-full)}
     .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold-bright)}
-    .hero h1{font-family:var(--font-display);font-size:clamp(30px,5.5vw,52px);line-height:1.08;margin:16px 0 14px;letter-spacing:-.5px}
-    .hero .tag{font-size:clamp(16px,2.4vw,20px);color:var(--gold-bright);font-weight:600;margin-bottom:16px}
-    .hero .intro{font-size:16px;color:rgba(255,255,255,.72);max-width:620px;line-height:1.75}
-    .hero .stage{font-family:var(--font-display);font-size:15px;color:rgba(255,255,255,.4)}
-    .section{padding:clamp(48px,8vw,80px) 0}
-    .sec-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:28px;display:flex;align-items:center;gap:8px}
+    .hero h1{font-family:var(--font-display);font-size:clamp(30px,5.5vw,50px);line-height:1.08;margin:14px 0 12px;letter-spacing:-.5px}
+    .hero .tag{font-size:clamp(16px,2.4vw,20px);color:var(--gold-bright);font-weight:600;margin-bottom:14px}
+    .hero .intro{font-size:16px;color:rgba(255,255,255,.72);max-width:640px;line-height:1.75}
+    .hero .stage{font-family:var(--font-display);font-size:14px;color:rgba(255,255,255,.4)}
+    .section{padding:clamp(44px,7vw,72px) 0}
+    .sec-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:24px;display:flex;align-items:center;gap:8px}
     .sec-eyebrow::before{content:'';width:24px;height:2px;background:currentColor;border-radius:2px}
     .feats{display:flex;flex-direction:column;gap:14px}
     .feat{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:20px 22px}
     .feat-ic{width:34px;height:34px;border-radius:10px;background:var(--gold-pale);color:var(--gold-deep);display:flex;align-items:center;justify-content:center;flex-shrink:0}
     .feat h3{font-family:var(--font-display);font-size:18px;color:var(--ink);margin-bottom:5px;font-weight:400}
     .feat p{font-size:14px;color:var(--gray-600);line-height:1.65}
+    /* live listing */
+    .fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+    .fl-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+    .fl-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+    .fl-cover{height:150px;background-size:cover;background-position:center;background-color:var(--navy)}
+    .fl-cover-blank{display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.25);background:linear-gradient(135deg,var(--navy),var(--navy-mid))}
+    .fl-body{padding:18px;display:flex;flex-direction:column;flex:1}
+    .fl-cat{align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);background:var(--gold-pale);padding:4px 10px;border-radius:var(--r-full);margin-bottom:10px}
+    .fl-title{font-family:var(--font-display);font-size:18px;color:var(--ink);line-height:1.25;margin-bottom:7px}
+    .fl-sum{font-size:13.5px;color:var(--gray-600);line-height:1.6;margin-bottom:12px;flex:1}
+    .fl-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+    .fl-meta-i{font-size:12px;color:var(--gray-600);font-weight:500}
+    .fl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+    .fl-dl{font-size:11.5px;font-weight:700;color:var(--gray-600)}
+    .fl-dl-soon{color:var(--red)}
+    .fl-btn{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#fff;background:var(--navy);padding:9px 15px;border-radius:var(--r-sm)}
+    .fl-btn:hover{background:var(--navy-mid)}
+    .fl-empty{text-align:center;padding:44px 20px;color:var(--gray-600);border:1.5px dashed var(--border);border-radius:var(--r-lg);background:var(--surface)}
+    .fl-empty-ic{width:52px;height:52px;border-radius:50%;background:var(--gold-pale);color:var(--gold-deep);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+    .fl-empty p{font-size:14px;max-width:420px;margin:0 auto}
+    .fl-loading{padding:40px;text-align:center;color:var(--gray-400);font-size:14px}
     .cta{background:var(--navy-deep);color:#fff;border-radius:var(--r-lg);padding:clamp(28px,5vw,44px);text-align:center;margin:0 auto;max-width:720px}
     .cta h2{font-family:var(--font-display);font-size:clamp(22px,3.5vw,30px);margin-bottom:10px}
     .cta p{color:rgba(255,255,255,.7);font-size:15px;max-width:460px;margin:0 auto 22px}
@@ -75,34 +96,29 @@
     <div class="wrap">
       <div class="hero-top">
         <span class="hero-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg></span>
-        <div><span class="stage">Pillar 03 of 5</span><br/><span class="badge">Coming soon</span></div>
+        <div><span class="stage">Prezidox pillar</span><br/><span class="badge">Early access</span></div>
       </div>
       <h1>Study Pack</h1>
       <p class="tag">Everything you need to pass your courses.</p>
-      <p class="intro">Getting in is only the start. Study Pack carries you through the degree: real course materials, a clear picture of your CGPA, an AI study assistant, and verified peer tutors when you need a human.</p>
+      <p class="intro">Getting in is only the start. Study Pack carries you through the degree: real course materials, past questions, a clear picture of your CGPA, and verified peer tutors when you need a human.</p>
     </div>
   </header>
 
   <section class="section">
     <div class="wrap">
-      <p class="sec-eyebrow">What's coming</p>
+      <p class="sec-eyebrow">Available now</p>
+      <div id="featureList" data-module="resources" data-empty="Course materials and past questions are being loaded. Check back shortly."></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <p class="sec-eyebrow">What this pillar does</p>
       <div class="feats">
-        <div class="feat reveal">
-          <div class="feat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div>
-          <div><h3>Course past questions</h3><p>Objective and theory past questions with answers, across Nigerian universities and departments.</p></div>
-        </div>
-        <div class="feat reveal">
-          <div class="feat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div>
-          <div><h3>CGPA calculator</h3><p>Track your GPA semester by semester and see exactly what each course does to your class of degree.</p></div>
-        </div>
-        <div class="feat reveal">
-          <div class="feat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div>
-          <div><h3>AI study assistant</h3><p>Personalised study support — explain a concept, plan a reading week, or quiz yourself on a topic.</p></div>
-        </div>
-        <div class="feat reveal">
-          <div class="feat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div>
-          <div><h3>Peer tutor marketplace</h3><p>Discover, book and pay verified student tutors in your course, right inside the app.</p></div>
-        </div></div>
+        <div class="feat reveal"><div class="feat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div><div><h3>Course past questions</h3><p>Objective and theory past questions with answers, across departments.</p></div></div>
+        <div class="feat reveal"><div class="feat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div><div><h3>CGPA calculator</h3><p>Track your GPA semester by semester and protect your class of degree.</p></div></div>
+        <div class="feat reveal"><div class="feat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div><div><h3>Resource drive</h3><p>100–500L materials, syllabus breakdowns and GST packs in one place.</p></div></div>
+        <div class="feat reveal"><div class="feat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div><div><h3>Peer tutors</h3><p>Discover, book and pay verified student tutors in your course.</p></div></div></div>
     </div>
   </section>
 
@@ -110,10 +126,10 @@
     <div class="wrap">
       <div class="cta">
         <h2>It starts with Aspirants Hub</h2>
-        <p>The exam-prep pillar is live now. Create a free account to use it today, and you'll be first in when Study Pack opens.</p>
+        <p>The exam-prep pillar is live now. Create a free account to use it today and grow into the rest of Prezidox as each pillar opens.</p>
         <div class="btns">
-          <a href="/signup.html" class="btn btn-gold">Start free with Aspirants Hub</a>
-          <a href="/index.html#ecosystem" class="btn btn-ghost">See all five pillars</a>
+          <a href="/signup.html" class="btn btn-gold">Start free</a>
+          <a href="/index.html#ecosystem" class="btn btn-ghost">See all pillars</a>
         </div>
       </div>
     </div>
@@ -121,9 +137,8 @@
 
   <footer class="foot">&copy; 2026 Prezidox &middot; Nigeria's all-in-one student success platform. Not affiliated with UNILAG, OAU, JAMB, WAEC, NECO or JUPEB.</footer>
 
-  <script>
-    (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});els.forEach(function(e){io.observe(e)});})();
-  </script>
+  <script>(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});els.forEach(function(e){io.observe(e)});})();</script>
+  <script src="/js/feature-list.js" defer></script>
   <script src="/js/theme.js" defer></script>
 </body>
 </html>

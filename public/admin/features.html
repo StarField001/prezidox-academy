@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Features — Prezidox Admin</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0B1F3A;--navy-mid:#132c52;--gold:#E5A100;--gold-bright:#F5B800;--white:#fff;--off-white:#F7F6F3;--gray-50:#F5F4F1;--gray-100:#ECEAE5;--gray-200:#D8D5CE;--gray-400:#9B9790;--gray-600:#5C5854;--gray-800:#2E2C29;--border:#E4E1DC;--green:#18A34A;--red:#DC2626;--font-display:'DM Serif Display',serif;--font-body:'Inter',system-ui,sans-serif;--r:12px}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:var(--font-body);background:var(--off-white);color:var(--gray-800);display:flex;min-height:100vh;font-size:14px}
+    a{text-decoration:none;color:inherit}
+    .sidebar{width:230px;background:var(--navy);color:#fff;flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:18px 0}
+    .sb-logo{display:flex;align-items:center;gap:10px;padding:0 18px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .sb-logo-mark{width:34px;height:34px;flex-shrink:0}
+    .sb-logo-name{font-family:var(--font-display);font-size:16px}.sb-logo-sub{font-size:9px;letter-spacing:.14em;color:var(--gold-bright);text-transform:uppercase}
+    .sb-admin-tag{font-size:9px;background:rgba(229,161,0,.2);color:var(--gold-bright);padding:2px 7px;border-radius:5px;font-weight:700}
+    .sb-nav{flex:1;overflow-y:auto;padding:14px 10px}
+    .sb-sect{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);padding:12px 10px 6px;font-weight:700}
+    .sb-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:rgba(255,255,255,.7);font-size:13px;font-weight:500;margin-bottom:2px}
+    .sb-item:hover{background:rgba(255,255,255,.06);color:#fff}
+    .sb-item.active{background:var(--gold);color:var(--navy);font-weight:700}
+    .main{flex:1;min-width:0;display:flex;flex-direction:column}
+    .topbar{height:60px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:14px;position:sticky;top:0;z-index:20}
+    .tb-title{font-family:var(--font-display);font-size:18px;color:var(--navy)}
+    .tb-av{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-left:auto}
+    .page{padding:24px;max-width:1200px;width:100%}
+    .page-ttl{font-family:var(--font-display);font-size:24px;color:var(--navy)}
+    .page-sub{color:var(--gray-600);font-size:13px;margin-top:3px}
+    .mods{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+    .mod-tab{padding:9px 15px;border-radius:9px;border:1.5px solid var(--border);background:#fff;font-weight:600;font-size:13px;cursor:pointer;color:var(--gray-600);display:flex;align-items:center;gap:8px}
+    .mod-tab:hover{border-color:var(--gray-400)}
+    .mod-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .mod-tab .cnt{font-size:11px;opacity:.7}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+    .mod-tag{color:var(--gray-600);font-size:13px;max-width:560px}
+    .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:9px;font-weight:700;font-size:13px;border:none;cursor:pointer;background:var(--gray-100);color:var(--gray-800)}
+    .btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:var(--navy-mid)}
+    .btn-gold{background:var(--gold);color:var(--navy)}
+    .panel{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+    table{width:100%;border-collapse:collapse}
+    th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-400);padding:12px 16px;border-bottom:1px solid var(--border);font-weight:700}
+    td{padding:13px 16px;border-bottom:1px solid var(--gray-50);font-size:13px;vertical-align:middle}
+    tr:last-child td{border-bottom:none}
+    .it-title{font-weight:600;color:var(--navy)}
+    .chip{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--gray-100);color:var(--gray-600);display:inline-block}
+    .chip.pub{background:rgba(24,163,74,.12);color:var(--green)}
+    .chip.draft{background:var(--gray-100);color:var(--gray-600)}
+    .chip.feat{background:rgba(229,161,0,.16);color:var(--gold)}
+    .row-act{display:flex;gap:6px}
+    .ico-btn{width:30px;height:30px;border-radius:7px;border:1px solid var(--border);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gray-600)}
+    .ico-btn:hover{border-color:var(--navy);color:var(--navy)}
+    .ico-btn.del:hover{border-color:var(--red);color:var(--red)}
+    .empty{padding:50px 20px;text-align:center;color:var(--gray-400)}
+    /* modal */
+    .ov{position:fixed;inset:0;background:rgba(11,31,58,.55);backdrop-filter:blur(3px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:30px 16px;overflow-y:auto}
+    .ov.show{display:flex}
+    .modal{background:#fff;border-radius:16px;width:100%;max-width:620px;padding:26px}
+    .modal h2{font-family:var(--font-display);font-size:22px;color:var(--navy);margin-bottom:4px}
+    .modal .msub{color:var(--gray-600);font-size:13px;margin-bottom:18px}
+    .fg{margin-bottom:14px}
+    .fg label{display:block;font-size:12px;font-weight:700;color:var(--gray-800);margin-bottom:6px}
+    .fg input,.fg textarea,.fg select{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:14px;background:#fff;color:var(--gray-800)}
+    .fg textarea{resize:vertical;min-height:90px}
+    .fg input:focus,.fg textarea:focus,.fg select:focus{outline:none;border-color:var(--gold)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+    .chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--gray-800)}
+    .chk input{width:auto}
+    .modal-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:200;transition:transform .3s;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+    .toast.show{transform:translateX(-50%) translateY(0)}
+    .toast.err{background:var(--red)}
+    @media(max-width:860px){.sidebar{display:none}}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="../index.html" class="sb-logo"><svg class="sb-logo-mark" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#E5A100"/><path d="M7 10h12c4.8 0 8.5 3.8 8.5 8.5S23.8 27 19 27H7V10z" fill="#0B1F3A"/><circle cx="19" cy="18.5" r="3.2" fill="#E5A100"/></svg><div style="flex:1"><div class="sb-logo-name">Prezidox</div><div class="sb-logo-sub">Academy</div></div><span class="sb-admin-tag">Admin</span></a>
+    <nav class="sb-nav">
+      <div class="sb-sect">Overview</div>
+      <a href="dashboard.html" class="sb-item">Dashboard</a>
+      <div class="sb-sect">Management</div>
+      <a href="users.html" class="sb-item">Users</a>
+      <a href="questions.html" class="sb-item">Questions</a>
+      <a href="sessions.html" class="sb-item">Exam Sessions</a>
+      <a href="subscriptions.html" class="sb-item">Subscriptions</a>
+      <a href="blog.html" class="sb-item">Blog</a>
+      <a href="features.html" class="sb-item active">Features</a>
+      <a href="leaderboard.html" class="sb-item">Leaderboard</a>
+      <a href="settings.html" class="sb-item">Settings</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-title">Platform Features</div>
+      <div class="tb-av">PA</div>
+    </header>
+    <main class="page">
+      <div><div class="page-ttl">Platform Features</div><div class="page-sub">One console for every public module. Pick a module, then add and manage its content.</div></div>
+
+      <div class="mods" id="modTabs"></div>
+
+      <div class="bar">
+        <div class="mod-tag" id="modTag"></div>
+        <button class="btn btn-primary" id="newBtn" onclick="openEditor()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg> <span id="newBtnLbl">New item</span></button>
+      </div>
+
+      <div class="panel">
+        <table>
+          <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Order</th><th style="text-align:right">Actions</th></tr></thead>
+          <tbody id="tbody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- EDITOR -->
+  <div class="ov" id="ov">
+    <div class="modal">
+      <h2 id="mTitle">New item</h2>
+      <div class="msub" id="mSub"></div>
+      <form id="form" onsubmit="return false">
+        <input type="hidden" id="f_id"/>
+        <div class="fg"><label>Title *</label><input id="f_title" required/></div>
+        <div class="fg"><label>Short summary (card text)</label><textarea id="f_summary" style="min-height:60px"></textarea></div>
+        <div id="dynFields"></div>
+        <div class="fg"><label>Full description</label><textarea id="f_body"></textarea></div>
+        <div class="grid2">
+          <div class="fg"><label>Sort order</label><input id="f_sortOrder" type="number" value="0"/></div>
+          <div class="fg" style="display:flex;align-items:flex-end;gap:18px">
+            <label class="chk"><input type="checkbox" id="f_featured"/> Featured</label>
+            <label class="chk"><input type="checkbox" id="f_published"/> Published</label>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" onclick="closeEditor()">Cancel</button>
+          <button type="button" class="btn btn-gold" onclick="save()" id="saveBtn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let REG = {}, MODS = [], current = null, items = [];
+    const el = id => document.getElementById(id);
+    const esc = s => { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
+    function toast(m, err) { const t = el('toast'); t.textContent = m; t.className = 'toast show' + (err ? ' err' : ''); setTimeout(() => t.className = 'toast', 2600); }
+    async function api(url, opts) {
+      const r = await fetch(url, Object.assign({ credentials: 'include', headers: { 'Content-Type': 'application/json' } }, opts || {}));
+      if (r.status === 401 || r.status === 403) { window.location.href = '/admin/login.html'; throw new Error('auth'); }
+      return r;
+    }
+
+    // Which extra fields each module shows (from registry.fields)
+    const FIELD_DEFS = {
+      category:    m => `<div class="fg"><label>Category</label><select id="f_category"><option value="">—</option>${(m.categories||[]).map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>`,
+      organization:() => `<div class="fg"><label>Organization</label><input id="f_organization"/></div>`,
+      mentor:      () => `<div class="fg"><label>Mentor / Instructor</label><input id="f_mentor"/></div>`,
+      course:      () => `<div class="fg"><label>Course</label><input id="f_course"/></div>`,
+      level:       () => `<div class="fg"><label>Level</label><input id="f_level" placeholder="e.g. 200L"/></div>`,
+      eligibility: () => `<div class="fg"><label>Eligibility</label><input id="f_eligibility" placeholder="Who can apply"/></div>`,
+      location:    () => `<div class="fg"><label>Location</label><input id="f_location"/></div>`,
+      price:       () => `<div class="fg"><label>Price (₦, 0 = free)</label><input id="f_price" type="number" min="0"/></div>`,
+      deadline:    () => `<div class="fg"><label>Deadline</label><input id="f_deadline" type="date"/></div>`,
+      startsAt:    () => `<div class="fg"><label>Starts</label><input id="f_startsAt" type="date"/></div>`,
+      link:        m => `<div class="fg"><label>${esc(m.linkLabel||'Action')} link (URL / WhatsApp)</label><input id="f_link" placeholder="https:// or https://wa.me/234..."/></div>`,
+      coverImage:  () => `<div class="fg"><label>Cover image URL</label><input id="f_coverImage" placeholder="https://"/></div>`,
+    };
+    // JSON "data" keys we route through dynamic fields that aren't real columns
+    const DATA_KEYS = ['organization', 'mentor', 'course', 'level', 'eligibility'];
+
+    async function init() {
+      const r = await api('/api/admin/features/registry');
+      REG = (await r.json()).modules;
+      MODS = Object.keys(REG);
+      current = MODS[0];
+      renderTabs();
+      loadItems();
+    }
+    function renderTabs() {
+      el('modTabs').innerHTML = MODS.map(k =>
+        `<div class="mod-tab ${k===current?'active':''}" onclick="switchMod('${k}')">${esc(REG[k].plural)}<span class="cnt" id="cnt_${k}"></span></div>`
+      ).join('');
+    }
+    function switchMod(k) { current = k; renderTabs(); loadItems(); }
+
+    async function loadItems() {
+      const m = REG[current];
+      el('modTag').textContent = m.tagline;
+      el('newBtnLbl').textContent = 'New ' + m.label.toLowerCase();
+      el('tbody').innerHTML = '<tr><td colspan="5" class="empty">Loading…</td></tr>';
+      const r = await api('/api/admin/features/' + current);
+      items = (await r.json()).items || [];
+      const cnt = el('cnt_' + current); if (cnt) cnt.textContent = items.length ? ' (' + items.length + ')' : '';
+      if (!items.length) { el('tbody').innerHTML = `<tr><td colspan="5" class="empty">No ${esc(m.plural.toLowerCase())} yet. Click "New ${esc(m.label.toLowerCase())}" to add the first one.</td></tr>`; return; }
+      el('tbody').innerHTML = items.map(it => `<tr>
+        <td><div class="it-title">${esc(it.title)}</div></td>
+        <td>${it.category ? `<span class="chip">${esc(it.category)}</span>` : '—'}</td>
+        <td><span class="chip ${it.published?'pub':'draft'}">${it.published?'Published':'Draft'}</span>${it.featured?' <span class="chip feat">Featured</span>':''}</td>
+        <td>${it.sortOrder||0}</td>
+        <td><div class="row-act" style="justify-content:flex-end">
+          <button class="ico-btn" title="Edit" onclick='editItem(${JSON.stringify(it.id)})'><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z"/></svg></button>
+          <button class="ico-btn del" title="Delete" onclick='delItem(${JSON.stringify(it.id)})'><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg></button>
+        </div></td>
+      </tr>`).join('');
+    }
+
+    function buildFields() {
+      const m = REG[current];
+      el('dynFields').innerHTML = (m.fields || []).map(f => (FIELD_DEFS[f] ? FIELD_DEFS[f](m) : '')).join('');
+    }
+    function fget(id) { const e = el(id); return e ? e.value : undefined; }
+    function fset(id, v) { const e = el(id); if (e) e.value = v == null ? '' : v; }
+
+    function openEditor() {
+      buildFields();
+      el('mTitle').textContent = 'New ' + REG[current].label.toLowerCase();
+      el('mSub').textContent = REG[current].plural + ' · adds to the public ' + REG[current].nav;
+      el('form').reset(); el('f_id').value = '';
+      el('ov').classList.add('show');
+    }
+    function editItem(id) {
+      const it = items.find(x => x.id === id); if (!it) return;
+      buildFields();
+      el('mTitle').textContent = 'Edit ' + REG[current].label.toLowerCase();
+      el('mSub').textContent = REG[current].plural;
+      el('f_id').value = it.id;
+      fset('f_title', it.title); fset('f_summary', it.summary); fset('f_body', it.body);
+      fset('f_sortOrder', it.sortOrder || 0);
+      el('f_featured').checked = !!it.featured; el('f_published').checked = !!it.published;
+      ['category','location','price','coverImage','link'].forEach(k => fset('f_'+k, it[k]));
+      ['deadline','startsAt'].forEach(k => fset('f_'+k, it[k] ? String(it[k]).slice(0,10) : ''));
+      const data = it.data || {};
+      DATA_KEYS.forEach(k => fset('f_'+k, data[k]));
+      el('ov').classList.add('show');
+    }
+    function closeEditor() { el('ov').classList.remove('show'); }
+
+    async function save() {
+      const title = fget('f_title');
+      if (!title || !title.trim()) return toast('Title is required.', true);
+      const m = REG[current];
+      const data = {};
+      DATA_KEYS.forEach(k => { const v = fget('f_'+k); if (v) data[k] = v; });
+      const payload = {
+        title: title.trim(), summary: fget('f_summary') || null, body: fget('f_body') || null,
+        category: fget('f_category') || null, location: fget('f_location') || null,
+        coverImage: fget('f_coverImage') || null, link: fget('f_link') || null,
+        price: fget('f_price') || null, deadline: fget('f_deadline') || null, startsAt: fget('f_startsAt') || null,
+        sortOrder: fget('f_sortOrder') || 0, featured: el('f_featured').checked, published: el('f_published').checked,
+        data: Object.keys(data).length ? data : null,
+      };
+      const id = el('f_id').value;
+      const btn = el('saveBtn'); btn.disabled = true; btn.textContent = 'Saving…';
+      try {
+        const r = await api('/api/admin/features/' + current + (id ? '/' + id : ''), { method: id ? 'PATCH' : 'POST', body: JSON.stringify(payload) });
+        const d = await r.json();
+        if (!r.ok) { toast(d.error || 'Could not save.', true); return; }
+        toast('Saved.'); closeEditor(); loadItems();
+      } catch (e) { if (e.message !== 'auth') toast('Network error.', true); }
+      finally { btn.disabled = false; btn.textContent = 'Save'; }
+    }
+    async function delItem(id) {
+      if (!confirm('Delete this item? This cannot be undone.')) return;
+      try {
+        const r = await api('/api/admin/features/' + current + '/' + id, { method: 'DELETE' });
+        if (r.ok) { toast('Deleted.'); loadItems(); } else toast('Could not delete.', true);
+      } catch (e) {}
+    }
+
+    init().catch(e => { if (e.message !== 'auth') el('tbody').innerHTML = '<tr><td colspan="5" class="empty">Could not load. Are you signed in as admin?</td></tr>'; });
+  </script>
+</body>
+</html>
