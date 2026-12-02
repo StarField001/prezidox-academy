@@ -632,9 +632,11 @@
     /* ═══════════════ ECOSYSTEM (the 5 pillars) ═══════════════ */
     .eco-section { background: var(--surface); }
     .eco-header { max-width: 640px; margin-bottom: 44px; }
-    .eco-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-    @media (max-width: 1080px) { .eco-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .eco-grid { grid-template-columns: 1fr; } }
+    .eco-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(216px, 1fr)); gap: 16px; }
+    @media (max-width: 720px) { .eco-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 460px) { .eco-grid { grid-template-columns: 1fr; } }
+    .eco-badge.cnt { background: rgba(24,163,74,0.13); color: var(--green); display: inline-flex; align-items: center; gap: 5px; }
+    .eco-badge.cnt::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
     .eco-card { position: relative; display: flex; flex-direction: column; border: 1.5px solid var(--border); border-radius: var(--r-lg); background: var(--surface); padding: 22px 20px 20px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
     .eco-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(11,31,58,0.16); }
     .eco-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
@@ -801,7 +803,7 @@
     <div class="eco-header reveal">
       <p class="eyebrow"><span class="eyebrow-line"></span>The Prezidox ecosystem</p>
       <h2 class="heading-1" id="eco-h" style="margin-bottom:12px;">One platform, <em>the whole way through school.</em></h2>
-      <p class="lead">Nigerian students juggle scattered WhatsApp groups, notice boards and word-of-mouth. Prezidox pulls it into five pillars that follow you from your first UTME to your final year. Exam prep is live today &mdash; the rest is being built in order.</p>
+      <p class="lead">Nigerian students juggle scattered WhatsApp groups, notice boards and word-of-mouth. Prezidox pulls it into one platform that follows you from your first UTME to your final year &mdash; exam prep, opportunities, materials, campus life, skills and more. Exam prep is live today; the rest is rolling out.</p>
     </div>
 
     <div class="eco-grid">
@@ -813,7 +815,7 @@
         <a href="signup.html" class="eco-link ready">Enter the Hub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
       </article>
 
-      <article class="eco-card reveal">
+      <article class="eco-card reveal" data-module="opportunities">
         <div class="eco-card-top"><span class="eco-stage">02</span><span class="eco-badge">Coming soon</span></div>
         <div class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0"/></svg></div>
         <h3 class="eco-name">Opportunities Board</h3>
@@ -821,7 +823,7 @@
         <a href="opportunities.html" class="eco-link">Preview <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
       </article>
 
-      <article class="eco-card reveal">
+      <article class="eco-card reveal" data-module="resources">
         <div class="eco-card-top"><span class="eco-stage">03</span><span class="eco-badge">Coming soon</span></div>
         <div class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg></div>
         <h3 class="eco-name">Study Pack</h3>
@@ -829,7 +831,7 @@
         <a href="study-pack.html" class="eco-link">Preview <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
       </article>
 
-      <article class="eco-card reveal">
+      <article class="eco-card reveal" data-module="events">
         <div class="eco-card-top"><span class="eco-stage">04</span><span class="eco-badge">Coming soon</span></div>
         <div class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg></div>
         <h3 class="eco-name">Campus Life</h3>
@@ -837,12 +839,36 @@
         <a href="campus-life.html" class="eco-link">Preview <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
       </article>
 
-      <article class="eco-card reveal">
+      <article class="eco-card reveal" data-module="skills">
         <div class="eco-card-top"><span class="eco-stage">05</span><span class="eco-badge">Coming soon</span></div>
         <div class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0M12 12.75h.008v.008H12v-.008Z"/></svg></div>
         <h3 class="eco-name">Skills Marketplace</h3>
         <p class="eco-desc">Earn &amp; grow. Learn real skills from fellow students, and get paid to teach what you know &mdash; tech, design, business and more.</p>
         <a href="skills.html" class="eco-link">Preview <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+      </article>
+
+      <article class="eco-card reveal" data-module="housing">
+        <div class="eco-card-top"><span class="eco-stage">&#10022;</span><span class="eco-badge">Coming soon</span></div>
+        <div class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg></div>
+        <h3 class="eco-name">Housing</h3>
+        <p class="eco-desc">Sorted. Verified hostels and accommodation on and off campus &mdash; off-campus, inside-campus, BQs and shared apartments.</p>
+        <a href="housing.html" class="eco-link">Preview <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+      </article>
+
+      <article class="eco-card reveal" data-module="mentorship">
+        <div class="eco-card-top"><span class="eco-stage">&#10022;</span><span class="eco-badge">Coming soon</span></div>
+        <div class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></div>
+        <h3 class="eco-name">Mentorship</h3>
+        <p class="eco-desc">In your corner. 1-on-1 academic guidance, admission coaching and departmental navigation from people who have been there.</p>
+        <a href="mentorship.html" class="eco-link">Preview <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+      </article>
+
+      <article class="eco-card reveal" data-module="projects">
+        <div class="eco-card-top"><span class="eco-stage">&#10022;</span><span class="eco-badge">Coming soon</span></div>
+        <div class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg></div>
+        <h3 class="eco-name">Project Writing</h3>
+        <p class="eco-desc">Finish strong. Research, data analysis and write-up support from Chapter 1 to your final defence, from vetted writers.</p>
+        <a href="projects.html" class="eco-link">Preview <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
       </article>
     </div>
   </div>
@@ -1512,6 +1538,22 @@
     { "@type": "Question", "name": "Is Prezidox affiliated with UNILAG, OAU, or JAMB?", "acceptedAnswer": { "@type": "Answer", "text": "No. Prezidox Academy is an independent educational platform and is not affiliated with UNILAG, OAU, JAMB, WAEC, NECO, or JUPEB." } }
   ]
 }
+</script>
+<script>
+  /* Ecosystem — show live item counts per pillar once content exists */
+  (function () {
+    document.querySelectorAll('.eco-card[data-module]').forEach(function (card) {
+      var m = card.getAttribute('data-module');
+      fetch('/api/features/' + m + '?limit=1').then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.total) return;
+          var badge = card.querySelector('.eco-badge');
+          if (badge) { badge.className = 'eco-badge cnt'; badge.textContent = d.total + (d.total === 1 ? ' listed' : ' listed'); }
+          var link = card.querySelector('.eco-link');
+          if (link) { link.classList.add('ready'); link.firstChild && (link.firstChild.textContent = 'Explore '); }
+        }).catch(function () {});
+    });
+  })();
 </script>
 <script src="/js/theme.js" defer></script>
 </body>
