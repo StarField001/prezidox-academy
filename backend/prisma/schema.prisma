@@ -24,6 +24,10 @@ model User {
   role             String        @default("student")
   examFocus        String        @default("unilag")
   selectedSubjects String[]      @default([])
+  userType         String        @default("aspirant") // "aspirant" | "undergraduate"
+  institution      String?
+  department       String?
+  academicLevel    String?       // e.g. "100", "200" for undergraduates
   trialStartedAt   DateTime?
   trialExpiresAt   DateTime?
   points           Int           @default(0)

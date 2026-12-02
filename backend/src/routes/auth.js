@@ -20,7 +20,8 @@ async function getTrialHours() {
 // ─── REGISTER ─────────────────────────────────────────
 router.post('/register', authLimiter, async (req, res, next) => {
   try {
-    const { firstName, lastName, email: userEmail, password, examFocus } = req.body;
+    const { firstName, lastName, email: userEmail, password, examFocus,
+            userType, institution, department, academicLevel } = req.body;
 
     if (!firstName || !lastName || !userEmail || !password) {
       return res.status(400).json({ error: 'All fields are required.' });
@@ -28,6 +29,7 @@ router.post('/register', authLimiter, async (req, res, next) => {
     if (password.length < 8) {
       return res.status(400).json({ error: 'Password must be at least 8 characters.' });
     }
+    const role = userType === 'undergraduate' ? 'undergraduate' : 'aspirant';
 
     const existing = await prisma.user.findUnique({ where: { email: userEmail.toLowerCase() } });
     if (existing) {
@@ -45,6 +47,10 @@ router.post('/register', authLimiter, async (req, res, next) => {
         passwordHash,
         verifyToken,
         examFocus:   examFocus || 'unilag',
+        userType:    role,
+        institution:   institution ? String(institution).trim() : null,
+        department:    department ? String(department).trim() : null,
+        academicLevel: academicLevel ? String(academicLevel).trim() : null,
       },
     });
 
