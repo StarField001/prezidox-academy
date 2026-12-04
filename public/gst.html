@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UNILAG GST CBT Practice — Prezidox Academy</title>
+  <meta name="description" content="Practise UNILAG GST continuous-assessment questions (Use of English, Nigerian Peoples & Culture and more) in a real CBT environment. One-time ₦1,000 activation."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script>(function(){try{var t=localStorage.getItem('pzTheme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');else if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <style>
+    :root{
+      --navy:#0B1F3A;--navy-mid:#132c52;--navy-light:#1e3f6e;
+      --gold:#E5A100;--gold-bright:#F5B800;--gold-deep:#C48900;--gold-pale:#FFF8E6;
+      --white:#fff;--off-white:#F9F8F5;--gray-50:#F5F4F1;--gray-100:#ECEAE5;
+      --gray-200:#D8D5CE;--gray-400:#9B9790;--gray-600:#5C5854;--gray-800:#2E2C29;
+      --border:#E4E1DC;--green:#18A34A;--green-pale:#F0FDF4;--red:#DC2626;
+      --ink:#0B1F3A;--surface:#fff;
+      --font-display:'DM Serif Display',Georgia,serif;--font-body:'Inter',system-ui,sans-serif;
+      --shadow-sm:0 2px 8px rgba(11,31,58,.08);--shadow-md:0 4px 20px rgba(11,31,58,.10);
+      --shadow-lg:0 20px 60px rgba(11,31,58,.18);
+      --r-sm:8px;--r-md:12px;--r-lg:18px;--r-full:9999px;
+    }
+    :root[data-theme="dark"]{
+      --ink:#F4F6FA;--surface:#0f2036;--white:#132c52;--off-white:#0b1726;
+      --gray-50:#13253d;--gray-100:#1a2f4a;--gray-200:#24395a;
+      --gray-400:#8fa2bc;--gray-600:#b9c4d4;--gray-800:#e7ecf3;
+      --border:#223a5a;--gold-pale:rgba(229,161,0,.12);--green-pale:rgba(24,163,74,.12);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:var(--font-body);background:var(--off-white);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+    /* Nav */
+    .nav{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav-in{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:15px}
+    .brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));display:flex;align-items:center;justify-content:center;color:var(--navy);font-family:var(--font-display);font-size:20px}
+    .brand small{display:block;font-size:9px;letter-spacing:.18em;color:var(--gold-bright);font-weight:700}
+    .nav-actions{display:flex;align-items:center;gap:8px}
+    .icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .nav-link{color:#cdd6e4;font-size:13px;font-weight:600;padding:8px 12px;border-radius:9px}
+    .nav-link:hover{color:#fff;background:rgba(255,255,255,.08)}
+
+    /* Hero */
+    .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-mid) 100%);color:#fff;padding:52px 0 60px;position:relative;overflow:hidden}
+    .hero::after{content:'';position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(229,161,0,.18),transparent 70%)}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:16px}
+    .eyebrow::before{content:'';width:22px;height:1.5px;background:var(--gold-bright)}
+    .hero h1{font-family:var(--font-display);font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:400;max-width:16ch}
+    .hero h1 em{color:var(--gold-bright);font-style:italic}
+    .hero p{margin-top:16px;max-width:52ch;color:#cdd6e4;font-size:16px}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .hbadge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#eaf0f8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 13px;border-radius:var(--r-full)}
+    .hbadge svg{width:15px;height:15px;color:var(--gold-bright)}
+
+    section{padding:48px 0}
+    .sec-h{font-family:var(--font-display);font-size:26px;color:var(--ink);margin-bottom:8px}
+    .sec-sub{color:var(--gray-600);max-width:60ch;margin-bottom:28px}
+
+    /* Activation / launch card */
+    .panel{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-md);padding:26px;margin-top:-40px;position:relative;z-index:5}
+    .panel.loading .p-body{opacity:.5}
+    .price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+    .price{font-family:var(--font-display);font-size:40px;color:var(--ink);line-height:1}
+    .price-note{color:var(--gray-600);font-size:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;padding:14px 26px;border-radius:12px;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s;font-family:var(--font-body)}
+    .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--navy)}
+    .btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(229,161,0,.35)}
+    .btn-ghost{background:transparent;border:1.5px solid var(--border);color:var(--ink)}
+    .btn-ghost:hover{border-color:var(--gold)}
+    .btn svg{width:17px;height:17px}
+    .btn-block{width:100%}
+    .pill-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:var(--green-pale);padding:5px 11px;border-radius:var(--r-full)}
+    .pill-live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+    /* course cards */
+    .course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+    .course-card{border:1.5px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:18px;display:flex;flex-direction:column;gap:6px;transition:transform .18s,box-shadow .18s,border-color .18s}
+    .course-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--gold)}
+    .course-code{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--gold-deep);text-transform:uppercase}
+    .course-name{font-family:var(--font-display);font-size:18px;color:var(--ink)}
+    .course-meta{font-size:12.5px;color:var(--gray-400)}
+    .course-card .btn{margin-top:10px;padding:10px 16px;font-size:13.5px}
+
+    /* about: steps + features */
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .step{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-md);padding:20px}
+    .step-n{width:34px;height:34px;border-radius:9px;background:var(--gold-pale);color:var(--gold-deep);font-family:var(--font-display);font-size:18px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+    .step h3{font-size:15px;color:var(--ink);margin-bottom:5px}
+    .step p{font-size:13.5px;color:var(--gray-600)}
+    .feat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .feat{display:flex;gap:11px;align-items:flex-start}
+    .feat svg{width:20px;height:20px;color:var(--green);flex-shrink:0;margin-top:1px}
+    .feat b{display:block;font-size:14px;color:var(--ink)}
+    .feat span{font-size:13px;color:var(--gray-600)}
+
+    .muted{color:var(--gray-400);font-size:13.5px}
+    .skeleton{height:16px;border-radius:6px;background:linear-gradient(90deg,var(--gray-100),var(--gray-50),var(--gray-100));background-size:200% 100%;animation:sh 1.3s infinite}
+    @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    .foot{padding:30px 0;text-align:center;color:var(--gray-400);font-size:13px;border-top:1px solid var(--border)}
+    @media (max-width:560px){.panel{margin-top:-30px;padding:20px}.price{font-size:34px}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a class="brand" href="/index.html"><span class="logo">P</span><span>Prezidox<small>ACADEMY</small></span></a>
+      <div class="nav-actions">
+        <a class="nav-link" href="/dashboard.html">Dashboard</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">For UNILAG undergraduates</span>
+      <h1>UNILAG <em>GST</em> CBT Practice</h1>
+      <p>Walk into your GST continuous assessment already used to the format. Practise real past GST questions in a timed, exam-style CBT — then review every answer with explanations.</p>
+      <div class="hero-badges">
+        <span class="hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg> Timed, real CBT format</span>
+        <span class="hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Answers &amp; explanations</span>
+        <span class="hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25a8.97 8.97 0 0 1 6-2.29c1.05 0 2.06.18 3 .51v14.25A8.99 8.99 0 0 0 18 18a8.97 8.97 0 0 0-6 2.29m0-14.25v14.25"/></svg> GST 105/111, 112 &amp; more</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- Activation / launch -->
+    <div class="panel loading" id="panel">
+      <div class="p-body" id="panelBody">
+        <div class="skeleton" style="width:40%;height:34px;margin-bottom:14px"></div>
+        <div class="skeleton" style="width:70%;margin-bottom:10px"></div>
+        <div class="skeleton" style="width:55%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap">
+      <h2 class="sec-h">What is GST CBT Practice?</h2>
+      <p class="sec-sub">General Studies (GST) courses are compulsory for every UNILAG student, and the CA is written as a computer-based test. This mode lets you rehearse that exact experience with a large bank of real past questions, so the real thing feels familiar.</p>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><h3>Activate once</h3><p>A one-time ₦1,000 unlocks GST CBT Practice on your account — no recurring charge.</p></div>
+        <div class="step"><div class="step-n">2</div><h3>Pick a course</h3><p>Choose a GST course (or mix them) and start a timed, exam-style CBT with a question navigator.</p></div>
+        <div class="step"><div class="step-n">3</div><h3>Review &amp; improve</h3><p>After you submit, see your score and go through every question with the correct answer and a clear explanation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-h">Why students use it</h2>
+      <div class="feat-list" style="margin-top:18px">
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><div><b>Real past questions</b><span>Sourced from actual UNILAG GST CA papers.</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg><div><b>Exam-day timing</b><span>A countdown and auto-submit, just like the CBT hall.</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25a8.97 8.97 0 0 1 6-2.29c1.05 0 2.06.18 3 .51v14.25A8.99 8.99 0 0 0 18 18a8.97 8.97 0 0 0-6 2.29m0-14.25v14.25"/></svg><div><b>Explanations</b><span>Understand why an answer is right, not just what it is.</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg><div><b>Track your scores</b><span>Every attempt counts toward your points and progress.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot wrap">
+    Prezidox Academy is not affiliated with UNILAG, OAU, JAMB, WAEC, NECO, or JUPEB.
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/theme.js" defer></script>
+  <script>
+  // Fallback courses shown in "about"; actual launch uses published subjects from the API.
+  const GST_COURSES = [
+    { code: 'GST 105/111', name: 'Use of English & Study Skills' },
+    { code: 'GST 112',     name: 'Nigerian Peoples & Culture' }
+  ];
+
+  function enc(obj){ return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); }
+  function launchUrl(subjects){
+    const cfg = { subjects, count: 40, timer: 40, autoSubmit: true, showAnswers: false, showExpl: false };
+    return '/cbt.html?mode=custom&category=gst&config=' + encodeURIComponent(enc(cfg));
+  }
+
+  async function activate(){
+    const btn = document.getElementById('activateBtn');
+    if (btn){ btn.disabled = true; btn.textContent = 'Starting checkout…'; }
+    try {
+      const res = await PX.post('/payments/initialize', { plan: 'gst' });
+      if (res && res.authorizationUrl){ window.location.href = res.authorizationUrl; return; }
+      showToast((res && res.error) || 'Could not start checkout. Please try again.', 'error');
+    } catch(e){ showToast('Network error. Please try again.', 'error'); }
+    if (btn){ btn.disabled = false; btn.textContent = 'Activate for ₦1,000'; }
+  }
+
+  function render(state){
+    const panel = document.getElementById('panel');
+    const body  = document.getElementById('panelBody');
+    panel.classList.remove('loading');
+
+    if (state.guest){
+      body.innerHTML =
+        '<h2 class="sec-h" style="margin-bottom:6px">Ready when you are</h2>' +
+        '<p class="muted" style="margin-bottom:18px">Create a free account (or log in) to activate UNILAG GST CBT Practice.</p>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+          '<a class="btn btn-gold" href="/signup.html">Create free account</a>' +
+          '<a class="btn btn-ghost" href="/login.html">Log in</a>' +
+        '</div>';
+      return;
+    }
+
+    if (!state.active){
+      body.innerHTML =
+        '<div class="price-row" style="margin-bottom:6px"><span class="price">₦1,000</span><span class="price-note">one-time activation · no recurring charge</span></div>' +
+        '<p class="muted" style="margin-bottom:18px">Unlock timed GST CBT practice across all available GST courses, with answers and explanations after every attempt.</p>' +
+        '<button class="btn btn-gold btn-block" id="activateBtn">Activate for ₦1,000</button>';
+      document.getElementById('activateBtn').addEventListener('click', activate);
+      return;
+    }
+
+    // Activated
+    const courses = state.subjects && state.subjects.length ? state.subjects : [];
+    let head =
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px">' +
+        '<h2 class="sec-h" style="margin:0">Start practising</h2><span class="pill-live">Activated</span></div>';
+
+    if (!courses.length){
+      body.innerHTML = head +
+        '<p class="muted" style="margin-top:8px">Your access is active. GST questions are being finalised and verified — check back shortly and your courses will appear here.</p>';
+      return;
+    }
+
+    let cards = courses.map(function(s){
+      return '<div class="course-card">' +
+        '<span class="course-code">GST course</span>' +
+        '<span class="course-name">' + s.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</span>' +
+        '<button class="btn btn-ghost" data-subj="' + encodeURIComponent(s) + '">Practise this course' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></button>' +
+      '</div>';
+    }).join('');
+
+    body.innerHTML = head +
+      '<p class="muted" style="margin:6px 0 16px">Pick a single course, or run a full mixed CBT across every GST course.</p>' +
+      '<button class="btn btn-gold" id="fullCbtBtn">Start full GST CBT' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></button>' +
+      '<div class="course-grid">' + cards + '</div>';
+
+    document.getElementById('fullCbtBtn').addEventListener('click', function(){
+      window.location.href = launchUrl(courses);
+    });
+    body.querySelectorAll('.course-card .btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        window.location.href = launchUrl([ decodeURIComponent(b.getAttribute('data-subj')) ]);
+      });
+    });
+  }
+
+  (async function init(){
+    // subscribed/activated banner after returning from checkout
+    const qp = new URLSearchParams(location.search);
+    if (qp.get('status') === 'failed') showToast('Payment was not completed.', 'error');
+
+    let me = null;
+    try { me = await PX.get('/auth/me'); } catch(e){}
+    if (!me || !me.user){ render({ guest: true }); return; }
+
+    let status = null, subjects = [];
+    try { status = await PX.get('/payments/status'); } catch(e){}
+    const active = !!(status && status.gst && status.gst.active);
+
+    if (active){
+      try {
+        const d = await PX.get('/questions/subjects?category=gst');
+        subjects = (d && d.subjects) || [];
+      } catch(e){}
+    }
+    render({ guest: false, active, subjects });
+  })();
+  </script>
+</body>
+</html>

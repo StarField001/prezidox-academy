@@ -1,6 +1,6 @@
 const router = require('express').Router();
 const prisma = require('../utils/prisma');
-const { requireAuth, requireAccess } = require('../middleware/auth');
+const { requireAuth, requireExamAccess } = require('../middleware/auth');
 
 // Fisher-Yates shuffle algorithm
 function fisherYatesShuffle(array) {
@@ -16,7 +16,7 @@ router.use(requireAuth);
 
 // ─── GET QUESTIONS ─────────────────────────────────────
 // GET /api/questions?mode=flash|topic|year|speed|battle&category=unilag&subject=Mathematics&topic=X&year=2022&subjects=Math,English&limit=40
-router.get('/', requireAccess, async (req, res, next) => {
+router.get('/', requireExamAccess, async (req, res, next) => {
   try {
     const {
       category,
@@ -104,6 +104,10 @@ router.get('/', requireAccess, async (req, res, next) => {
       if (year) where.year = parseInt(year);
     }
 
+    // ── Only ever serve verified/published questions to students ──
+    // (AI-drafted GST answers stay published:false until an admin verifies them.)
+    where.published = true;
+
     // ── Difficulty filter (applies to all modes if specified) ──
     if (difficulty && mode !== 'battle') where.difficulty = difficulty;
 
@@ -147,14 +151,14 @@ router.get('/', requireAccess, async (req, res, next) => {
 });
 
 // ─── GET SUBJECTS FOR CATEGORY ────────────────────────
-router.get('/subjects', requireAccess, async (req, res, next) => {
+router.get('/subjects', requireExamAccess, async (req, res, next) => {
   try {
     const { category } = req.query;
     if (!category) return res.status(400).json({ error: 'Category is required.' });
 
     const queryCategory = category === 'oau' ? 'unilag' : category;
     const subjects = await prisma.question.findMany({
-      where:   { category: queryCategory, subject: { not: null } },
+      where:   { category: queryCategory, subject: { not: null }, published: true },
       select:  { subject: true },
       distinct: ['subject'],
       orderBy: { subject: 'asc' },
@@ -171,7 +175,7 @@ router.get('/subjects', requireAccess, async (req, res, next) => {
 
 // ─── GET TOPICS FOR SUBJECT (with mastery level) ─────
 // GET /api/questions/topics?category=unilag&subject=Mathematics
-router.get('/topics', requireAccess, async (req, res, next) => {
+router.get('/topics', requireExamAccess, async (req, res, next) => {
   try {
     const { category, subject } = req.query;
     if (!category || !subject) {
@@ -192,6 +196,7 @@ router.get('/topics', requireAccess, async (req, res, next) => {
         AND subject = ${querySubject}
         AND topic IS NOT NULL
         AND topic != ''
+        AND published = true
       GROUP BY topic
       ORDER BY topic ASC
     `;
@@ -259,13 +264,13 @@ router.get('/debug', requireAuth, async (req, res, next) => {
 
 // ─── GET AVAILABLE YEARS ──────────────────────────────
 // GET /api/questions/years?category=unilag
-router.get('/years', requireAccess, async (req, res, next) => {
+router.get('/years', requireExamAccess, async (req, res, next) => {
   try {
     const { category } = req.query;
     if (!category) return res.status(400).json({ error: 'Category is required.' });
 
     const queryCategory = category === 'oau' ? 'unilag' : category;
-    const where = { category: queryCategory };
+    const where = { category: queryCategory, published: true };
     where.year = { not: null };
 
     const yearsData = await prisma.question.findMany({
@@ -281,7 +286,7 @@ router.get('/years', requireAccess, async (req, res, next) => {
 });
 
 // ─── REVEAL ANSWER (for study/mastery modes) ─────────
-router.get('/:id/answer', requireAccess, async (req, res, next) => {
+router.get('/:id/answer', requireExamAccess, async (req, res, next) => {
   try {
     const q = await prisma.question.findUnique({
       where:  { id: req.params.id },

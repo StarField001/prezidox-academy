@@ -418,7 +418,7 @@ async function fetchQuestions(){
 /* Reveal correct answer + explanation for one question, lazily, from the server. */
 async function getAnswerData(id){
   if (answerCache[id]) return answerCache[id];
-  const d = await apiGet('/questions/' + encodeURIComponent(id) + '/answer');
+  const d = await apiGet('/questions/' + encodeURIComponent(id) + '/answer?category=' + encodeURIComponent(CATEGORY));
   answerCache[id] = d; // { answer: 'A', explanation }
   return d;
 }

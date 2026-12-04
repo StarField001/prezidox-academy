@@ -9,12 +9,14 @@ router.use(requireAdmin);
 // ─── LIST QUESTIONS ───────────────────────────────────
 router.get('/', async (req, res, next) => {
   try {
-    const { search, category, subject, topic, year, limit = 50, offset = 0 } = req.query;
+    const { search, category, subject, topic, year, published, limit = 50, offset = 0 } = req.query;
     const where = {};
     if (category) where.category = category;
     if (subject)  where.subject  = subject;
     if (topic)    where.topic    = topic;
     if (year)     where.year     = parseInt(year);
+    if (published === 'true')  where.published = true;
+    if (published === 'false') where.published = false;
     if (search)   where.question = { contains: search, mode: 'insensitive' };
 
     const [questions, total] = await Promise.all([
@@ -51,15 +53,33 @@ router.post('/', async (req, res, next) => {
 // ─── UPDATE QUESTION ──────────────────────────────────
 router.patch('/:id', async (req, res, next) => {
   try {
-    const allowed = ['category','subject','topic','year','question','optionA','optionB','optionC','optionD','answer','explanation','glossary'];
+    const allowed = ['category','subject','topic','year','question','optionA','optionB','optionC','optionD','answer','explanation','glossary','published','source'];
     const data = {};
     allowed.forEach(k => { if (req.body[k] !== undefined) data[k] = req.body[k]; });
+    if (data.published !== undefined) data.published = !!data.published;
     if (data.year) data.year = parseInt(data.year);
     if (data.answer && !['A','B','C','D'].includes(data.answer)) {
       return res.status(400).json({ error: 'Answer must be A, B, C, or D.' });
     }
     const q = await prisma.question.update({ where: { id: req.params.id }, data });
     res.json({ question: q });
+  } catch (err) { next(err); }
+});
+
+// ─── BULK PUBLISH / UNPUBLISH (GST review flow) ──────
+// POST /api/admin/questions/publish  { ids: [...], published: true }
+router.post('/publish', async (req, res, next) => {
+  try {
+    const { ids, published = true } = req.body;
+    if (!Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({ error: 'ids array required.' });
+    }
+    const result = await prisma.question.updateMany({
+      where: { id: { in: ids } },
+      data:  { published: !!published },
+    });
+    await prisma.auditLog.create({ data: { adminId: req.admin.id, action: published ? 'PUBLISH_QUESTIONS' : 'UNPUBLISH_QUESTIONS', target: `count:${result.count}` } }).catch(() => {});
+    res.json({ updated: result.count });
   } catch (err) { next(err); }
 });
 

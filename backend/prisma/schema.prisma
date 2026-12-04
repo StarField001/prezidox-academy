@@ -49,6 +49,7 @@ model User {
   updatedAt        DateTime      @updatedAt
 
   subscription     Subscription?
+  entitlements     Entitlement[]
   sessions         ExamSession[]
   leaderboard      LeaderboardEntry[]
   pointAdjustments PointAdjustment[]
@@ -70,6 +71,26 @@ model Subscription {
   updatedAt   DateTime  @updatedAt
 }
 
+// Standalone paid add-ons (separate from the Post-UTME Subscription so they never collide).
+// First product: "gst" — UNILAG GST CBT Practice, ₦1,000 one-time activation.
+model Entitlement {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product     String    // "gst"
+  status      String    @default("active") // "active" | "expired" | "manual"
+  paystackRef String?
+  amountPaid  Int?      // in kobo
+  paidAt      DateTime?
+  expiresAt   DateTime? // null = no expiry
+  note        String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([userId, product])
+  @@index([userId])
+}
+
 // ─── EXAM QUESTION ───────────────────────────────────
 model Question {
   id           String   @id @default(cuid())
@@ -88,8 +109,12 @@ model Question {
   answer      String   // "A", "B", "C", or "D"
   explanation String?
   glossary    Json?    // { "term": "definition" }
+  published   Boolean  @default(true)  // false = draft/needs-review (e.g. AI-drafted GST answers awaiting admin verification)
+  source      String?  // provenance, e.g. "gst-import:GST112" — admin review aid
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@index([category, subject, published])
 }
 
 // ─── EXAM SESSION ────────────────────────────────────

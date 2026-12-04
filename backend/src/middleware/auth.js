@@ -14,7 +14,7 @@ async function requireAuth(req, res, next) {
     const decoded = verifyToken(token);
     const user = await prisma.user.findUnique({
       where: { id: decoded.userId },
-      include: { subscription: true },
+      include: { subscription: true, entitlements: true },
     });
 
     if (!user) {
@@ -58,4 +58,33 @@ function requireAccess(req, res, next) {
   });
 }
 
-module.exports = { requireAuth, requireAccess };
+// ─── CHECK A STANDALONE ENTITLEMENT (paid add-ons) ───
+// hasEntitlement(user, 'gst') — true if active (null expiry = no expiry) or manually granted.
+function hasEntitlement(user, product) {
+  if (!user) return false;
+  if (user.role === 'admin') return true;
+  const ent = (user.entitlements || []).find(e => e.product === product);
+  if (!ent) return false;
+  const now = new Date();
+  if (ent.status === 'manual') return true;
+  return ent.status === 'active' && (ent.expiresAt === null || ent.expiresAt > now);
+}
+
+// Gate for UNILAG GST CBT Practice (₦1,000 one-time activation).
+function requireGst(req, res, next) {
+  if (hasEntitlement(req.user, 'gst')) return next();
+  return res.status(403).json({
+    error: 'gst_locked',
+    message: 'Activate UNILAG GST CBT Practice to continue.',
+  });
+}
+
+// Picks the right gate by exam category: GST uses its own entitlement,
+// everything else uses the Post-UTME trial/subscription access.
+function requireExamAccess(req, res, next) {
+  const category = (req.query.category || req.body.category || '').toLowerCase();
+  if (category === 'gst') return requireGst(req, res, next);
+  return requireAccess(req, res, next);
+}
+
+module.exports = { requireAuth, requireAccess, requireGst, requireExamAccess, hasEntitlement };

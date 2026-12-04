@@ -674,6 +674,35 @@
     .eco-card.live .eco-badge { background: rgba(229,161,0,0.16); color: var(--gold-deep); display: inline-flex; align-items: center; gap: 5px; }
     .eco-card.live .eco-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-deep); }
     :root[data-theme="dark"] .eco-card.live .eco-icon { background: rgba(229,161,0,0.14); }
+    /* ── GST band ── */
+    .gst-section { background: var(--surface); }
+    .gst-band { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 0; border-radius: var(--r-lg);
+      overflow: hidden; border: 1.5px solid var(--border); box-shadow: var(--shadow-md); }
+    .gst-left { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%); color: #fff; padding: 40px 38px; position: relative; }
+    .gst-eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 14px; }
+    .gst-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-bright); }
+    .gst-band h2 { font-family: var(--font-display); font-size: clamp(24px, 3.4vw, 32px); line-height: 1.12; font-weight: 400; margin-bottom: 12px; }
+    .gst-band h2 em { color: var(--gold-bright); font-style: italic; }
+    .gst-band .gst-lead { color: #cdd6e4; font-size: 15px; max-width: 46ch; margin-bottom: 20px; }
+    .gst-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .gst-start { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px;
+      padding: 13px 24px; border-radius: 12px; background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: var(--navy); transition: transform 0.15s, box-shadow 0.15s; }
+    .gst-start:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(229,161,0,0.35); }
+    .gst-start svg { width: 17px; height: 17px; }
+    .gst-price { color: #eaf0f8; font-size: 13.5px; }
+    .gst-price b { color: #fff; }
+    .gst-right { background: var(--surface); padding: 34px 32px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .gst-feat { display: flex; gap: 12px; align-items: flex-start; }
+    .gst-feat svg { width: 20px; height: 20px; color: var(--green); flex-shrink: 0; margin-top: 2px; }
+    .gst-feat b { display: block; font-size: 14.5px; color: var(--ink); }
+    .gst-feat span { font-size: 13px; color: var(--gray-600); }
+    @media (max-width: 760px) {
+      .gst-band { grid-template-columns: 1fr; }
+      .gst-left { padding: 32px 24px; }
+      .gst-right { padding: 26px 24px; }
+    }
     /* ── Social CTA list ── */
     .soc-header { max-width: 640px; margin-bottom: 36px; }
     .soc-list { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
@@ -974,6 +1003,38 @@
         <p class="mode-when"><strong>Use it</strong> when solo practice starts feeling like a chore.</p>
         <span class="mode-format">10 / 20 / 30 Qs &middot; live or async</span>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ UNILAG GST CBT PRACTICE ════════════════════ -->
+<section class="gst-section section-py" id="gst" aria-labelledby="gst-h">
+  <div class="wrap">
+    <div class="gst-band reveal">
+      <div class="gst-left">
+        <span class="gst-eyebrow"><span class="dot"></span>New &middot; For UNILAG undergraduates</span>
+        <h2 id="gst-h">UNILAG <em>GST</em> CBT Practice</h2>
+        <p class="gst-lead">GST is compulsory for every UNILAG student, and the CA is a computer-based test. Rehearse the real thing with a big bank of past GST questions &mdash; timed, exam-style, with answers and explanations after every attempt.</p>
+        <div class="gst-btns">
+          <a class="gst-start" href="gst.html">Start practising
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+          <span class="gst-price"><b>₦1,000</b> one-time activation &middot; no recurring charge</span>
+        </div>
+      </div>
+      <div class="gst-right">
+        <div class="gst-feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          <div><b>Real past questions</b><span>From actual UNILAG GST CA papers &mdash; Use of English, Peoples &amp; Culture and more.</span></div>
+        </div>
+        <div class="gst-feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+          <div><b>Exam-day timing</b><span>A countdown, question navigator and auto-submit, just like the CBT hall.</span></div>
+        </div>
+        <div class="gst-feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25a8.97 8.97 0 0 1 6-2.29c1.05 0 2.06.18 3 .51v14.25A8.99 8.99 0 0 0 18 18a8.97 8.97 0 0 0-6 2.29m0-14.25v14.25"/></svg>
+          <div><b>Learn as you go</b><span>Every question comes with the correct answer and a clear explanation.</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

@@ -29,10 +29,18 @@ router.post('/initialize', requireAuth, paymentLimiter, async (req, res, next) =
       }
     } catch (e) { /* fall back to planConfig.amount */ }
 
-    // Check if already subscribed
-    const existing = req.user.subscription;
-    if (existing && existing.status === 'active' && existing.expiresAt > new Date()) {
-      return res.status(400).json({ error: 'You already have an active subscription.' });
+    // Check if the user already owns what they're trying to buy
+    const now = new Date();
+    if (planConfig.entitlement) {
+      const owned = (req.user.entitlements || []).find(e => e.product === planConfig.product);
+      if (owned && (owned.status === 'manual' || (owned.status === 'active' && (owned.expiresAt === null || owned.expiresAt > now)))) {
+        return res.status(400).json({ error: 'You have already activated this.' });
+      }
+    } else {
+      const existing = req.user.subscription;
+      if (existing && existing.status === 'active' && existing.expiresAt > now) {
+        return res.status(400).json({ error: 'You already have an active subscription.' });
+      }
     }
 
     const reference = `pzx_${uuidv4().replace(/-/g, '').slice(0, 16)}`;
@@ -129,12 +137,17 @@ router.get('/status', requireAuth, async (req, res, next) => {
     const trialActive = req.user.trialExpiresAt && req.user.trialExpiresAt > now;
     const subActive   = sub && sub.status === 'active' && sub.expiresAt > now;
 
+    const { hasEntitlement } = require('../middleware/auth');
+    const gstActive = hasEntitlement(req.user, 'gst');
+
     res.json({
       hasAccess:   trialActive || subActive,
       trialActive,
       trialExpiresAt: req.user.trialExpiresAt,
       subscription:   sub || null,
       subscriptionActive: subActive,
+      entitlements: req.user.entitlements || [],
+      gst: { active: gstActive },
     });
   } catch (err) { next(err); }
 });
@@ -148,6 +161,25 @@ async function activateSubscription(paystackData) {
 
   const planConfig = getPlan(plan);
   if (!planConfig) throw new Error(`Unknown plan: ${plan}`);
+
+  // Standalone add-ons (e.g. GST) activate an Entitlement, not a Subscription.
+  if (planConfig.entitlement) {
+    const data = {
+      status:      'active',
+      paystackRef: reference,
+      amountPaid:  amount,
+      paidAt:      new Date(),
+      expiresAt:   planConfig.expiresAt ? new Date(planConfig.expiresAt) : null,
+    };
+    const ent = await prisma.entitlement.upsert({
+      where:  { userId_product: { userId, product: planConfig.product } },
+      update: data,
+      create: { userId, product: planConfig.product, ...data },
+      include: { user: true },
+    });
+    try { emailService.sendSubscriptionConfirmEmail(ent.user, { plan: planConfig.name, expiresAt: ent.expiresAt }); } catch (e) {}
+    return ent;
+  }
 
   const sub = await prisma.subscription.upsert({
     where:  { userId },

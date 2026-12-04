@@ -20,6 +20,14 @@ const PLANS = {
     amount:    850000, // ₦8,500
     expiresAt: process.env.BUNDLE_2026_EXPIRY || '2026-12-31T23:59:59Z',
   },
+  // Standalone paid add-on — activates an Entitlement, not a Subscription.
+  gst: {
+    name:        'UNILAG GST CBT Practice',
+    amount:      100000, // ₦1,000 one-time activation
+    entitlement: true,
+    product:     'gst',
+    expiresAt:   null,   // no expiry
+  },
 };
 
 function getPlan(planId) {
