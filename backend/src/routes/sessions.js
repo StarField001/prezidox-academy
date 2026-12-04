@@ -1,13 +1,13 @@
 const router = require('express').Router();
 const prisma = require('../utils/prisma');
-const { requireAuth, requireAccess } = require('../middleware/auth');
+const { requireAuth, requireAccess, requireExamAccess } = require('../middleware/auth');
 const { awardPoints, updateStreak } = require('../services/streak');
 const { awardPoints: awardRankingPoints, updateStreak: updateRankingStreak, getWeekKey } = require('../utils/rankingEngine');
 
 router.use(requireAuth);
 
 // ─── SUBMIT EXAM SESSION ──────────────────────────────
-router.post('/submit', requireAccess, async (req, res, next) => {
+router.post('/submit', requireExamAccess, async (req, res, next) => {
   try {
     const {
       mode, category, subject, topic,

@@ -66,6 +66,19 @@ router.patch('/:id', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+// ─── SEED GST QUESTION BANK (curated, verified rows) ─
+// POST /api/admin/questions/seed-gst  { publish: true|false }
+// Idempotent: skips questions that already exist. Loads the bundled gst-seed.json.
+router.post('/seed-gst', async (req, res, next) => {
+  try {
+    const { seedGst } = require('../../utils/seedGst');
+    const publish = req.body.publish !== false; // default true
+    const result = await seedGst({ prisma, publish });
+    await prisma.auditLog.create({ data: { adminId: req.admin.id, action: 'SEED_GST', target: `created:${result.created} publish:${publish}` } }).catch(() => {});
+    res.json(result);
+  } catch (err) { next(err); }
+});
+
 // ─── BULK PUBLISH / UNPUBLISH (GST review flow) ──────
 // POST /api/admin/questions/publish  { ids: [...], published: true }
 router.post('/publish', async (req, res, next) => {
