@@ -51,8 +51,10 @@ async function seedGst({ prisma, publish = false, seedPath } = {}) {
         difficulty: q.difficulty || 'medium',
         isBattleReady: true,
         isSpeedReady: false,
-        published: !!publish,
-        source: 'gst-import:' + q.subject,
+        // Per-question override: an AI-drafted question can carry "published": false
+        // so it stays hidden for admin review even when the bank is published in bulk.
+        published: (q.published === true || q.published === false) ? q.published : !!publish,
+        source: q.source || ('gst-import:' + q.subject),
       },
     });
     created++;
