@@ -12,6 +12,44 @@ const { requireAuth, hasEntitlement } = require('../middleware/auth');
 const MATERIALS_DIR = path.join(__dirname, '..', '..', 'materials');
 const FREE_SESSIONS = [1, 2, 3]; // free preview per course
 
+// Real study-session topics (extracted from the PDFs themselves).
+const TOPICS = {
+  gst102: [
+    'Conception, Nature, Scope & Problems of Philosophy',
+    'A Survey of the History of Philosophy',
+    'Metaphysics as a Branch of Philosophy',
+    'Epistemology as a Branch of Philosophy',
+    'Ethics and Aesthetics',
+    'Logic and Its Importance',
+    'Inference and Argument Types in Logic',
+    'Laws of Thought, Formal Rules of Reasoning & Fallacies',
+    'The Philosophy of Other Disciplines',
+    'Socio-Political Philosophy',
+    'African Philosophy',
+    'The Concept & Nature of Philosophy of Science',
+    'The History and Method of Science',
+    'Philosophy, Science and Technology',
+    'Philosophy and Its Relevance to Society',
+  ],
+  gst105: [
+    'Listening Skills',
+    'Speaking Skills I: The Sounds of English',
+    'Speaking Skills II: Syllable, Stress & Intonation',
+    'Reading Skills I: Strategies for Effective Reading',
+    'Reading Skills II: Comprehension & Summary',
+    'Reading Skills III: Study Reading',
+    'Writing Skills I: The Paragraph',
+    'Writing Skills II: Essay Writing',
+    'Vocabulary Development',
+    'Grammar I: Word Classes & Phrases',
+    'Grammar II: Clauses & Sentences',
+    'Understanding the Library & Information Resources',
+    'Information Retrieval Tools',
+    'Search Strategies',
+    'Style Manual (In-Text Citation & Referencing)',
+  ],
+};
+
 const COURSES = {
   gst102: {
     name: 'GST 102 — Philosophy, Logic & Science',
@@ -37,9 +75,10 @@ const COURSES = {
 function itemsFor(course) {
   const items = [];
   for (let n = 1; n <= 15; n++) {
+    const topic = (TOPICS[course] || [])[n - 1];
     items.push({
       file: `session-${n}.pdf`,
-      title: `Study Session ${n}`,
+      title: topic ? `Session ${n}: ${topic}` : `Study Session ${n}`,
       type: 'session',
       num: n,
       free: FREE_SESSIONS.includes(n),
