@@ -304,30 +304,26 @@
           </div>
         </div>
 
-        <!-- OAU card -->
-        <div class="exam-card" id="card-oau" role="radio" aria-checked="false" tabindex="0"
-             onclick="selectExam('oau')"
-             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectExam('oau')}">
+        <!-- GST card -->
+        <div class="exam-card" id="card-gst" role="radio" aria-checked="false" tabindex="0"
+             onclick="selectExam('gst')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectExam('gst')}">
           <div class="exam-card-check" aria-hidden="true">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3">
               <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
             </svg>
           </div>
-          <img class="exam-logo" id="oau-logo"
-               src="https://res.cloudinary.com/dtyhe2ycv/image/upload/v1653025923/oau_logo_eb5tgl.png"
-               alt="OAU logo"
-               onerror="this.style.display='none';document.getElementById('oau-fb').style.display='flex'"/>
-          <div class="exam-logo-fallback" id="oau-fb" style="display:none">OAU</div>
+          <div class="exam-logo-fallback" id="gst-fb" style="display:flex">GST</div>
           <div>
-            <div class="exam-card-name">OAU Post-UTME 2026</div>
-            <div class="exam-card-type">Post-UTME Screening</div>
+            <div class="exam-card-name">UNILAG GST CBT Practice</div>
+            <div class="exam-card-type">General Studies · GST 102/105/111/112</div>
           </div>
         </div>
 
       </div>
 
       <div class="btn-row">
-        <button class="btn btn-primary" id="btn-continue" disabled onclick="goStep2()">
+        <button class="btn btn-primary" id="btn-continue" disabled onclick="onContinue()">
           <span class="btn-txt">Continue</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
@@ -385,7 +381,7 @@
 
 <script>
 // ─── STATE ───────────────────────────────────────────
-let selectedExam   = null;  // 'unilag' | 'oau'
+let selectedExam   = null;  // 'unilag' | 'gst'
 let selectedSubjs  = new Set();
 
 // ─── SUBJECT DATA ────────────────────────────────────
@@ -393,7 +389,6 @@ let selectedSubjs  = new Set();
 // subjects (total 5–6). Same rule for both universities.
 const COMPULSORY = ['Use of English', 'Mathematics', 'General Knowledge'];
 const UNILAG_LOCKED = COMPULSORY;
-const OAU_LOCKED    = COMPULSORY;
 // Fallback electives use the exact DB subject spellings. The real list is
 // fetched from /api/questions/subjects at build time; these are only used if
 // that request fails or returns nothing.
@@ -404,20 +399,16 @@ const ELECTIVES_FALLBACK = [
   'Islamic Religious Studies','Agricultural Science','Accounts','Further Mathematics',
 ];
 const UNILAG_ELECTIVES_FALLBACK = ELECTIVES_FALLBACK;
-const OAU_ELECTIVES_FALLBACK = ELECTIVES_FALLBACK;
 const UNILAG_MIN = 2;
 const UNILAG_MAX = 3;
-const OAU_MIN = 2;
-const OAU_MAX = 3;
-const OAU_EXACT = 3; // legacy alias (kept so any stray reference stays defined)
 
 // Cache of subjects fetched from the API, per category.
 const subjectCache = {};
 
 async function fetchElectives(examFocus) {
   if (subjectCache[examFocus]) return subjectCache[examFocus];
-  const locked = examFocus === 'unilag' ? UNILAG_LOCKED : OAU_LOCKED;
-  const fallback = examFocus === 'unilag' ? UNILAG_ELECTIVES_FALLBACK : OAU_ELECTIVES_FALLBACK;
+  const locked = UNILAG_LOCKED;
+  const fallback = UNILAG_ELECTIVES_FALLBACK;
   let list = null;
   try {
     const r = await fetch('/api/questions/subjects?category=' + encodeURIComponent(examFocus), { credentials: 'include' });
@@ -434,16 +425,52 @@ async function fetchElectives(examFocus) {
 }
 
 // ─── STEP 1 — EXAM SELECTION ─────────────────────────
+const GST_SUBJECTS = [
+  'GST 102 — Philosophy, Logic & Science',
+  'GST 105/111 — Use of English & Study Skills',
+  'GST 112 — Nigerian Peoples & Culture',
+];
+
 function selectExam(exam) {
   selectedExam = exam;
   selectedSubjs.clear();
 
   document.getElementById('card-unilag').classList.toggle('selected', exam === 'unilag');
   document.getElementById('card-unilag').setAttribute('aria-checked', exam === 'unilag');
-  document.getElementById('card-oau').classList.toggle('selected', exam === 'oau');
-  document.getElementById('card-oau').setAttribute('aria-checked', exam === 'oau');
+  document.getElementById('card-gst').classList.toggle('selected', exam === 'gst');
+  document.getElementById('card-gst').setAttribute('aria-checked', exam === 'gst');
 
-  document.getElementById('btn-continue').disabled = false;
+  // GST has fixed courses (no subject-combination step); UNILAG goes to step 2.
+  const btn = document.getElementById('btn-continue');
+  btn.disabled = false;
+  btn.querySelector('.btn-txt').textContent = exam === 'gst' ? 'Start GST practice' : 'Continue';
+}
+
+// Continue dispatcher: GST submits immediately, UNILAG proceeds to subject step.
+function onContinue() {
+  if (selectedExam === 'gst') return submitGst();
+  return goStep2();
+}
+
+async function submitGst() {
+  const btn = document.getElementById('btn-continue');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.querySelector('.btn-txt').textContent = 'Setting up…';
+  try {
+    const res = await fetch('/api/profile-setup', {
+      method: 'POST', credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ examFocus: 'gst', selectedSubjects: GST_SUBJECTS }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Setup failed. Please try again.');
+    window.location.href = '/gst.html';
+  } catch (err) {
+    showToast(err.message || 'Something went wrong. Please try again.', 'error');
+    btn.disabled = false;
+    btn.querySelector('.btn-txt').textContent = 'Start GST practice';
+  }
 }
 
 function goStep2() {
@@ -482,9 +509,8 @@ function goStep1() {
 
 // ─── STEP 2 — SUBJECTS ───────────────────────────────
 async function buildStep2() {
-  const isUnilag = selectedExam === 'unilag';
   const examAtStart = selectedExam;
-  const locked = isUnilag ? UNILAG_LOCKED : OAU_LOCKED;
+  const locked = UNILAG_LOCKED;
 
   // Sub-heading
   document.getElementById('step2-sub').textContent =

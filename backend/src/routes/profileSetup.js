@@ -24,19 +24,26 @@ const COMPULSORY = ['Use of English', 'Mathematics', 'General Knowledge'];
 // stream combinations (PCB / PCM / Arts / Commercial) instead of free choice.
 const JUPEB_COMPULSORY = ['Use of English'];
 
+// GST is a standalone track: three fixed courses, no JAMB electives.
+const GST_SUBJECTS = [
+  'GST 102 — Philosophy, Logic & Science',
+  'GST 105/111 — Use of English & Study Skills',
+  'GST 112 — Nigerian Peoples & Culture',
+];
+
 const LOCKED = {
   unilag: COMPULSORY,
-  oau:    COMPULSORY,
   jupeb:  JUPEB_COMPULSORY,
+  gst:    GST_SUBJECTS,
 };
 const COUNT = {
   unilag: { min: 2, max: 3 },
-  oau:    { min: 2, max: 3 },
   jupeb:  { min: 3, max: 3 },
+  gst:    { min: 0, max: 0 }, // fixed courses, no electives to choose
 };
 
 // Exams the profile-setup flow accepts.
-const VALID_EXAMS = ['unilag', 'oau', 'jupeb'];
+const VALID_EXAMS = ['unilag', 'jupeb', 'gst'];
 
 // Corrected canonical elective names (exact DB spellings). Used only as a
 // fallback if the live subject query returns nothing for a category (e.g. a
@@ -53,8 +60,7 @@ const FALLBACK_SUBJECTS = new Set([
 async function validElectives(category) {
   let set;
   try {
-    // OAU currently shares the imported question bank (imports use category 'unilag').
-    const queryCategory = category === 'oau' ? 'unilag' : category;
+    const queryCategory = category;
     const rows = await prisma.question.findMany({
       where: { category: queryCategory }, distinct: ['subject'], select: { subject: true },
     });

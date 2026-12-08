@@ -10,11 +10,6 @@ const PLANS = {
     amount:    450000, // in kobo (₦4,500)
     expiresAt: process.env.UNILAG_2026_EXPIRY || '2026-12-31T23:59:59Z',
   },
-  oau: {
-    name:      'OAU Post-UTME 2026',
-    amount:    450000,
-    expiresAt: process.env.OAU_2026_EXPIRY || '2026-12-31T23:59:59Z',
-  },
   bundle: {
     name:      'All Exams 2026 Bundle',
     amount:    850000, // ₦8,500
