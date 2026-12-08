@@ -5,7 +5,7 @@
   <script>(function(){try{var t=localStorage.getItem('pzTheme');var d=t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);if(d)document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prezidox — Nigeria's all-in-one student success platform</title>
-  <meta name="description" content="Prezidox carries Nigerian students from UTME aspirant to final-year graduate: exam prep, scholarships & opportunities, course materials & tutors, campus life and real skills — one platform. Exam prep (UNILAG & OAU Post-UTME) is live now with 28,000+ questions and a 48-hour free trial." />
+  <meta name="description" content="Prezidox carries Nigerian students from UTME aspirant to final-year graduate: exam prep, scholarships & opportunities, course materials & tutors, campus life and real skills — one platform. Exam prep (UNILAG Post-UTME) and UNILAG GST practice are live now with 28,000+ questions and a 48-hour free trial." />
   <link rel="canonical" href="https://prezidoxacademy.com/" />
   <meta name="google-site-verification" content="6qpdrRsV53ud4mVeNfj0iqF3URPDnk9LeHm236tNEPo" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -16,11 +16,11 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Prezidox Academy" />
-  <meta property="og:title" content="Prezidox Academy — UNILAG & OAU Post-UTME 2026 CBT Practice" />
+  <meta property="og:title" content="Prezidox Academy — UNILAG Post-UTME & GST CBT Practice" />
   <meta property="og:description" content="28,000+ exam-format questions, 19 subjects, five study modes. Start a 48-hour free trial with everything unlocked." />
   <meta property="og:url" content="https://prezidoxacademy.com/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Prezidox Academy — UNILAG & OAU Post-UTME 2026 CBT Practice" />
+  <meta name="twitter:title" content="Prezidox Academy — UNILAG Post-UTME & GST CBT Practice" />
   <meta name="twitter:description" content="28,000+ exam-format questions, 19 subjects, five study modes. 48-hour free trial." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,7 +32,7 @@
     "@type": "EducationalOrganization",
     "name": "Prezidox Academy",
     "url": "https://prezidox-academy-production.up.railway.app/",
-    "description": "CBT exam preparation platform for UNILAG and OAU Post-UTME candidates in Nigeria.",
+    "description": "CBT exam preparation platform for UNILAG Post-UTME and GST students in Nigeria.",
     "areaServed": "Nigeria"
   }
   </script>
@@ -50,7 +50,7 @@
       --gold-pale:   #FFF8E6;
       --white:       #FFFFFF;
       --surface:     #FFFFFF;
-      --off-white:   #F9F8F5;
+      --off-white:   #FFFFFF;
       --gray-50:     #F5F4F1;
       --gray-100:    #ECEAE5;
       --gray-200:    #D8D5CE;
@@ -139,6 +139,7 @@
     .nav-login:hover { color: var(--white); }
     .nav-getstarted { font-size: 13px; font-weight: 700; padding: 11px 20px; background: var(--gold); color: var(--ink); border-radius: var(--r-sm); transition: all 0.18s; }
     .nav-getstarted:hover { background: var(--gold-bright); box-shadow: var(--shadow-gold); }
+    @media (max-width: 519px) { .nav-getstarted { display: none; } }
     .hamburger { display: flex; flex-direction: column; gap: 5px; padding: 11px 8px; min-width: 44px; min-height: 44px; justify-content: center; align-items: center; }
     @media (min-width: 940px) { .hamburger { display: none; } }
     .ham-bar { width: 22px; height: 2px; background: rgba(255,255,255,0.85); border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
@@ -485,7 +486,7 @@
       font-size: 13.5px; font-weight: 600; color: var(--ink); text-align: center;
     }
     .trial-banner svg { color: var(--gold-deep); flex-shrink: 0; }
-    .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 350px)); gap: 18px; align-items: stretch; justify-content: center; }
     @media (max-width: 860px) { .plans-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; } }
     .plan-card {
       background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r-lg);
@@ -590,7 +591,7 @@
     .phone-frame { width: 100%; aspect-ratio: 9 / 19.3; background: linear-gradient(162deg, #1c3756, #0a1c34); border-radius: 30px; padding: 7px; position: relative; box-shadow: 0 22px 52px -14px rgba(0,0,0,0.62), 0 0 0 1px rgba(255,255,255,0.05), inset 0 0 0 1px rgba(255,255,255,0.04); transition: transform 0.4s cubic-bezier(0.2,0.7,0.2,1), box-shadow 0.4s; }
     .phone:hover .phone-frame { transform: translateY(-9px); box-shadow: 0 30px 62px -14px rgba(0,0,0,0.66), 0 0 0 1px rgba(229,161,0,0.35), 0 0 46px -8px rgba(229,161,0,0.28); }
     .phone-notch { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 40%; height: 7px; background: #05101e; border-radius: 0 0 9px 9px; z-index: 2; }
-    .phone-screen { width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: var(--off-white); }
+    .phone-screen { position: absolute; top: 7px; left: 7px; right: 7px; bottom: 7px; border-radius: 24px; overflow: hidden; background: var(--off-white); }
     .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
     .phone-cap { text-align: center; }
     .phone-cap b { display: block; font-family: var(--font-display); font-size: 16px; color: #fff; margin-bottom: 2px; }
@@ -950,7 +951,7 @@
     <div class="modes-header reveal">
       <p class="eyebrow"><span class="eyebrow-line"></span>Inside Aspirants Hub &middot; Five study modes</p>
       <h2 class="heading-1" id="modes-h" style="margin-bottom:12px;">One question bank. <em>Five ways to master it.</em></h2>
-      <p class="lead">The live pillar. Every mode drills the same 28,800+ UNILAG &amp; OAU Post-UTME questions from a different angle, so you build accuracy, speed, and exam-day composure separately, then bring them together.</p>
+      <p class="lead">The live pillar. Every mode drills the same 28,800+ UNILAG Post-UTME and GST questions from a different angle, so you build accuracy, speed, and exam-day composure separately, then bring them together.</p>
     </div>
 
     <div class="modes-grid">
@@ -959,9 +960,9 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
         </div>
         <h3 class="mode-name">Flash CBT</h3>
-        <p class="mode-desc">The full mock exam. Real UNILAG or OAU format, real timing, question navigator, auto-submit, then a score breakdown that shows exactly which subjects need work.</p>
+        <p class="mode-desc">The full mock exam. Real UNILAG Post-UTME (and GST) format, real timing, question navigator, auto-submit, then a score breakdown that shows exactly which subjects need work.</p>
         <p class="mode-when"><strong>Use it</strong> weekly, to measure where you really stand.</p>
-        <span class="mode-format">UNILAG: 40 Qs &middot; 30 min &nbsp;|&nbsp; OAU: 40 Qs &middot; 60 min</span>
+        <span class="mode-format">UNILAG: 40 Qs &middot; 30 min &nbsp;|&nbsp; GST practice included</span>
       </article>
 
       <article class="mode-card reveal">
@@ -1052,7 +1053,7 @@
         <div class="how-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"/></svg></div>
         <span class="how-step">Step one</span>
         <h3 class="how-title">Create your free account</h3>
-        <p class="how-desc">Sign up in under a minute and choose your target: UNILAG, OAU, or both. Your 48-hour trial starts at first login with every mode unlocked.</p>
+        <p class="how-desc">Sign up in under a minute and choose your track: UNILAG Post-UTME or UNILAG GST. Your 48-hour trial starts at first login with every mode unlocked.</p>
       </div>
       <div class="how-card reveal">
         <div class="how-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg></div>
@@ -1219,8 +1220,8 @@
   <div class="wrap">
     <div class="pricing-header reveal">
       <p class="eyebrow"><span class="eyebrow-line"></span>Pricing</p>
-      <h2 class="heading-1" id="pricing-h" style="margin-bottom:12px;">Pay once. Practise until <em>you've written it.</em></h2>
-      <p class="lead" style="margin: 0 auto;">Every plan is a one-time payment, valid until your exam is written. No recurring charges, no surprises.</p>
+      <h2 class="heading-1" id="pricing-h" style="margin-bottom:12px;">Pay once. <em>Practise for good.</em></h2>
+      <p class="lead" style="margin: 0 auto;">Every plan is a one-time payment with lifetime access. No recurring charges, no expiry, no surprises. UNILAG and GST are sold separately &mdash; buy either, or both.</p>
     </div>
 
     <div class="trial-banner reveal">
@@ -1234,7 +1235,7 @@
         <h3 class="plan-name">UNILAG Post-UTME 2026</h3>
         <p class="plan-target">For candidates screening into the University of Lagos.</p>
         <div class="plan-price"><span class="plan-amount">&#8358;4,500</span><span class="plan-once">one-time</span></div>
-        <p class="plan-validity">Valid until your exam is written</p>
+        <p class="plan-validity">Lifetime access &middot; no recurring charges</p>
         <div class="plan-feats">
           <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>Flash CBT in the real UNILAG format: 40 questions, 30 minutes</p>
           <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>All 19 subjects with topic-by-topic drills</p>
@@ -1245,33 +1246,18 @@
       </article>
 
       <article class="plan-card featured reveal">
-        <span class="plan-badge">Best value &middot; both exams</span>
-        <h3 class="plan-name">All Exams 2026 Bundle</h3>
-        <p class="plan-target">For candidates keeping both UNILAG and OAU on the table.</p>
-        <div class="plan-price"><span class="plan-amount">&#8358;8,500</span><span class="plan-once">one-time</span></div>
-        <p class="plan-validity">Valid until your exams are written</p>
+        <span class="plan-badge">New &middot; General Studies</span>
+        <h3 class="plan-name">UNILAG GST CBT Practice</h3>
+        <p class="plan-target">For UNILAG undergraduates taking GST 102, 105/111 &amp; 112.</p>
+        <div class="plan-price"><span class="plan-amount">&#8358;1,000</span><span class="plan-once">one-time</span></div>
+        <p class="plan-validity">Lifetime access &middot; no recurring charges</p>
         <div class="plan-feats">
-          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>Everything in both the UNILAG and OAU plans</p>
-          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>Both exam formats: 40 Qs/30 min and 40 Qs/60 min</p>
-          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>One account, one leaderboard, both preparations</p>
-          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>Save &#8358;500 versus buying both plans separately</p>
+          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>All CBT modes on the full GST question bank</p>
+          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>15 study sessions per course &mdash; read right in the app</p>
+          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>Helpful extras: past questions, key points &amp; notes</p>
+          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>Sessions 1&ndash;3 free to preview before you pay</p>
         </div>
-        <a href="signup.html" class="btn btn-gold btn-lg" style="width:100%;">Start Free Trial</a>
-      </article>
-
-      <article class="plan-card reveal">
-        <img src="https://res.cloudinary.com/dtyhe2ycv/image/upload/v1653025923/oau_logo_eb5tgl.png" alt="OAU logo" loading="lazy" style="width:44px;height:44px;object-fit:contain;border-radius:9px;background:#fff;border:1px solid var(--border,#E4E1DC);padding:3px;margin-bottom:12px;display:block"/>
-        <h3 class="plan-name">OAU Post-UTME 2026</h3>
-        <p class="plan-target">For candidates screening into Obafemi Awolowo University.</p>
-        <div class="plan-price"><span class="plan-amount">&#8358;4,500</span><span class="plan-once">one-time</span></div>
-        <p class="plan-validity">Valid until your exam is written</p>
-        <div class="plan-feats">
-          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>Flash CBT in the real OAU format: 40 questions, 60 minutes, 4 sections</p>
-          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>All 19 subjects with topic-by-topic drills</p>
-          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>Speed Burst, Year Vault, and Battle Mode included</p>
-          <p class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>Leaderboard, ranks, streaks, and study halls</p>
-        </div>
-        <a href="signup.html" class="btn btn-navy btn-lg" style="width:100%;">Start Free Trial</a>
+        <a href="signup.html" class="btn btn-gold btn-lg" style="width:100%;">Start GST practice</a>
       </article>
     </div>
     <p class="pricing-legal">Prices in Nigerian Naira. Payment unlocks full access immediately after your trial, or any time during it.</p>
@@ -1292,14 +1278,14 @@
           What is Prezidox Academy?
           <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></span>
         </button>
-        <div class="faq-a"><div class="faq-a-clip"><div class="faq-a-inner">Prezidox Academy is a CBT exam preparation platform built for UNILAG and OAU Post-UTME candidates. It gives you 14,600+ exam-format questions across 19 subjects and five study modes (Flash CBT, Topic Drill, Year Vault, Speed Burst, and Battle Mode), plus performance analytics, a leaderboard, and a ranking system that keeps preparation consistent.</div></div></div>
+        <div class="faq-a"><div class="faq-a-clip"><div class="faq-a-inner">Prezidox Academy is a CBT exam preparation platform for UNILAG Post-UTME and UNILAG GST students. It gives you 28,000+ exam-format questions across 19 subjects and five study modes (Flash CBT, Topic Drill, Year Vault, Speed Burst, and Battle Mode), plus performance analytics, a leaderboard, and a ranking system that keeps preparation consistent.</div></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
           Which exams does Prezidox cover?
           <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></span>
         </button>
-        <div class="faq-a"><div class="faq-a-clip"><div class="faq-a-inner">We focus on two exams and do them properly: UNILAG Post-UTME 2026 and OAU Post-UTME 2026. Every mock exam matches the real format of its exam: UNILAG's 40 questions in 30 minutes, and OAU's 40 questions in 60 minutes across 4 sections.</div></div></div>
+        <div class="faq-a"><div class="faq-a-clip"><div class="faq-a-inner">We focus and do it properly: UNILAG Post-UTME 2026 and UNILAG GST practice. Flash CBT matches the real UNILAG format &mdash; 40 questions in 30 minutes &mdash; and GST gives you the full GST question bank plus readable study materials.</div></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
@@ -1313,7 +1299,7 @@
           How much does it cost after the trial?
           <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></span>
         </button>
-        <div class="faq-a"><div class="faq-a-clip"><div class="faq-a-inner">UNILAG Post-UTME 2026 is &#8358;4,500, OAU Post-UTME 2026 is &#8358;4,500, and the All Exams 2026 Bundle covering both is &#8358;8,500. Each is a single one-time payment valid until your exam is written. There are no recurring charges.</div></div></div>
+        <div class="faq-a"><div class="faq-a-clip"><div class="faq-a-inner">UNILAG Post-UTME 2026 is &#8358;4,500, and UNILAG GST CBT Practice is &#8358;1,000. Each is a single one-time payment with lifetime access &mdash; no recurring charges. You can buy either, or both; they are completely separate.</div></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
@@ -1377,7 +1363,7 @@
         </svg>
         <span class="logo-wordmark"><span class="logo-name">Prezidox</span><span class="logo-sub">Academy</span></span>
       </a>
-      <p>CBT exam preparation for UNILAG and OAU Post-UTME 2026 candidates. Practise until the exam hall feels familiar.</p>
+      <p>CBT exam preparation for UNILAG Post-UTME 2026 and UNILAG GST students. Practise until the exam hall feels familiar.</p>
       <div class="footer-socials">
         <a href="https://www.instagram.com/prezidox001" target="_blank" rel="noopener noreferrer" class="f-soc-btn" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2.5"/></svg></a>
         <a href="https://x.com/Prezidox001" target="_blank" rel="noopener noreferrer" class="f-soc-btn" aria-label="X (Twitter)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
@@ -1396,8 +1382,7 @@
     <div class="footer-col">
       <h2>Exams</h2>
       <a href="signup.html">UNILAG Post-UTME 2026</a>
-      <a href="signup.html">OAU Post-UTME 2026</a>
-      <a href="signup.html">All Exams 2026 Bundle</a>
+      <a href="signup.html">UNILAG GST CBT Practice</a>
     </div>
     <div class="footer-col">
       <h2>Company</h2>
@@ -1670,10 +1655,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "What is Prezidox Academy?", "acceptedAnswer": { "@type": "Answer", "text": "Prezidox Academy is a CBT exam preparation platform built for UNILAG and OAU Post-UTME candidates, with 14,600+ exam-format questions across 19 subjects, five study modes, performance analytics, a leaderboard, and a ranking system." } },
-    { "@type": "Question", "name": "Which exams does Prezidox cover?", "acceptedAnswer": { "@type": "Answer", "text": "UNILAG Post-UTME 2026 and OAU Post-UTME 2026. Every mock exam matches the real format of its exam: UNILAG's 40 questions in 30 minutes, and OAU's 40 questions in 60 minutes across 4 sections." } },
+    { "@type": "Question", "name": "What is Prezidox Academy?", "acceptedAnswer": { "@type": "Answer", "text": "Prezidox Academy is a CBT exam preparation platform for UNILAG Post-UTME and UNILAG GST students, with 28,000+ exam-format questions across 19 subjects, five study modes, performance analytics, a leaderboard, and a ranking system." } },
+    { "@type": "Question", "name": "Which exams does Prezidox cover?", "acceptedAnswer": { "@type": "Answer", "text": "UNILAG Post-UTME 2026 and UNILAG GST practice. Flash CBT matches the real UNILAG format: 40 questions in 30 minutes; GST gives the full GST question bank and study materials." } },
     { "@type": "Question", "name": "How does the free trial work?", "acceptedAnswer": { "@type": "Answer", "text": "The 48-hour free trial starts at first login. Every study mode and subject is unlocked during the trial, and no card details are required." } },
-    { "@type": "Question", "name": "How much does it cost after the trial?", "acceptedAnswer": { "@type": "Answer", "text": "UNILAG Post-UTME 2026 costs ₦4,500, OAU Post-UTME 2026 costs ₦4,500, and the All Exams 2026 Bundle costs ₦8,500. Each is a one-time payment valid until your exam is written, with no recurring charges." } },
+    { "@type": "Question", "name": "How much does it cost after the trial?", "acceptedAnswer": { "@type": "Answer", "text": "UNILAG Post-UTME 2026 costs ₦4,500 and UNILAG GST CBT Practice costs ₦1,000. Each is a one-time payment with lifetime access and no recurring charges; buy either or both." } },
     { "@type": "Question", "name": "Are the questions like the real exam?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Over 14,600 questions are written to match Post-UTME format, difficulty spread, and topic coverage across 19 subjects, and every question includes a written explanation." } },
     { "@type": "Question", "name": "How do points and the leaderboard work?", "acceptedAnswer": { "@type": "Answer", "text": "Students earn +5 points per correct answer, +10 per completed Flash CBT, +50 per battle win, and streak bonuses. Points drive the leaderboard, ten academic ranks from Freshman to Legend, and weekly study halls with promotion and relegation." } },
     { "@type": "Question", "name": "Can I use it on my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Prezidox Academy is built mobile-first and works in any phone browser with an internet connection." } },
