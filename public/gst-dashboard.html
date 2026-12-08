@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GST Dashboard · Prezidox Academy</title>
+<script>try{var t=localStorage.getItem('pzTheme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0B1F3A; --navy-light:#1e3f6e; --gold:#E5A100; --gold-bright:#F5B800; --gold-pale:#FFF8E6;
+  --ink:#1a2a40; --ink-soft:#5C5854; --surface:#ffffff; --surface-2:#F7F8FA;
+  --border:#E7E9EE; --green:#18A34A; --red:#DC2626; --r:16px;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.07);
+}
+:root[data-theme="dark"]{--ink:#E8EDF5;--ink-soft:#9fb0c7;--surface:#0f1b2e;--surface-2:#13233a;--border:#22364f;--gold-pale:#1a2740;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--surface-2);color:var(--ink);line-height:1.5;-webkit-tap-highlight-color:transparent;padding-bottom:78px}
+a{text-decoration:none;color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em;flex:1}
+.brand .logo{width:28px;height:28px;border-radius:7px;background:var(--navy);color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:15px}
+.theme{border:1px solid var(--border);background:var(--surface);width:34px;height:34px;border-radius:9px;cursor:pointer;color:var(--ink);font-size:15px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;border-radius:var(--r);padding:20px;margin-bottom:16px}
+.hero .tag{display:inline-block;background:rgba(245,184,0,.18);color:var(--gold-bright);font-size:11px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:999px;text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;line-height:1.15}
+.hero p{font-size:13.5px;color:#c6d2e4;margin-top:6px}
+.activate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--gold-pale);border:1px solid #f0e4c0;border-radius:var(--r);padding:14px 16px;margin-bottom:18px}
+:root[data-theme="dark"] .activate{border-color:#2a3a55}
+.activate .at{flex:1;min-width:180px}
+.activate .at b{font-size:14.5px;display:block}
+.activate .at span{font-size:12.5px;color:var(--ink-soft)}
+.activate.ok{background:rgba(24,163,74,.08);border-color:rgba(24,163,74,.3)}
+.btn-gold{background:var(--gold);color:#1a1300;font-weight:800;padding:10px 18px;border-radius:11px;font-size:13.5px;white-space:nowrap}
+.seclbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);margin:22px 2px 11px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.mode{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:9px;transition:transform .13s,box-shadow .13s;min-height:118px}
+.mode:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.mode .mi{width:40px;height:40px;border-radius:11px;background:var(--gold-pale);color:var(--gold);display:flex;align-items:center;justify-content:center}
+.mode b{font-size:15px;font-weight:700}
+.mode span{font-size:12px;color:var(--ink-soft)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:12px;transition:transform .13s,box-shadow .13s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.card .ci{width:40px;height:40px;border-radius:11px;background:rgba(11,31,58,.06);color:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+:root[data-theme="dark"] .card .ci{background:rgba(245,184,0,.12);color:var(--gold-bright)}
+.card b{font-size:14px;font-weight:700;display:block}
+.card span{font-size:12px;color:var(--ink-soft)}
+.subs{display:flex;flex-direction:column;gap:8px}
+.sub{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 15px}
+.sub .sd{flex:1}.sub .sd b{font-size:14px;font-weight:600}.sub .sd span{font-size:12px;color:var(--ink-soft)}
+.sub .go{color:var(--gold);font-weight:700;font-size:13px}
+.full{grid-column:1/-1}
+@media(max-width:520px){.hero h1{font-size:22px}}
+.bn{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;background:var(--surface);border-top:1px solid var(--border)}
+.bn a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;font-size:10.5px;color:var(--ink-soft);font-weight:600}
+.bn a.active{color:var(--gold)}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><span class="logo">P</span> Prezidox · GST</div>
+    <button class="theme" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="theme" href="/profile.html" aria-label="Account" style="display:flex;align-items:center;justify-content:center">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 19.5a7.5 7.5 0 0 1 15 0"/></svg>
+    </a>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <span class="tag">UNILAG GST · General Studies</span>
+      <h1 id="greeting">Welcome 👋</h1>
+      <p>Your GST practice hub — CBT modes and readable study materials for GST 102, 105/111 & 112.</p>
+    </div>
+
+    <div class="activate" id="activate" style="display:none">
+      <div class="at"><b id="actTitle">Activate GST practice</b><span id="actSub">₦1,000 one-time · unlock all modes and all 15 study sessions.</span></div>
+      <a class="btn-gold" id="actBtn" href="/gst.html">Activate — ₦1,000</a>
+    </div>
+
+    <div class="seclbl">Practice modes</div>
+    <div class="modes">
+      <a class="mode" href="/flash-cbt.html">
+        <div class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg></div>
+        <b>Flash CBT</b><span>Full timed mock exam across your GST courses.</span>
+      </a>
+      <a class="mode" href="/topic-drill.html">
+        <div class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg></div>
+        <b>Topic Drill</b><span>Practice one topic at a time with instant feedback.</span>
+      </a>
+      <a class="mode" href="/speed-burst.html">
+        <div class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>
+        <b>Speed Burst</b><span>Fast-fire questions against the clock.</span>
+      </a>
+      <a class="mode" href="/battle.html">
+        <div class="mi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .37-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.959.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.676.106-3.3.05-4.925-.19Z"/></svg></div>
+        <b>Battle</b><span>Challenge the AI or a friend head-to-head.</span>
+      </a>
+    </div>
+
+    <div class="seclbl">Study materials & subjects</div>
+    <div class="cards">
+      <a class="card full" href="/gst-materials.html">
+        <div class="ci"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg></div>
+        <div><b>Read study materials</b><span>15 study sessions + helpful extras per course — read in-app. Sessions 1–3 free.</span></div>
+      </a>
+    </div>
+    <div class="subs" id="subs" style="margin-top:11px"></div>
+  </div>
+
+  <nav class="bn">
+    <a href="/gst-dashboard.html" class="active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>Home</a>
+    <a href="/gst-materials.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292"/></svg>Materials</a>
+    <a href="/leaderboard.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.504-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0"/></svg>Ranks</a>
+    <a href="/profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 19.5a7.5 7.5 0 0 1 15 0"/></svg>Profile</a>
+  </nav>
+
+<script src="/js/api.js"></script>
+<script>
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const next = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('pzTheme', next); } catch(e){}
+});
+
+(async function init(){
+  // Identity
+  try {
+    const r = await fetch('/api/auth/me', { credentials:'include' });
+    if (r.status === 401){ location.href = '/login.html?next=/gst-dashboard.html'; return; }
+    const { user } = await r.json();
+    const name = (user && user.firstName) ? user.firstName : 'there';
+    const h = new Date().getHours();
+    const g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    document.getElementById('greeting').textContent = `${g}, ${name}`;
+  } catch(e){}
+
+  // GST activation status
+  try {
+    const s = await (await fetch('/api/payments/status', { credentials:'include' })).json();
+    const active = s && s.gst && s.gst.active;
+    const box = document.getElementById('activate');
+    box.style.display = 'flex';
+    if (active){
+      box.classList.add('ok');
+      document.getElementById('actTitle').textContent = 'GST activated ✓';
+      document.getElementById('actSub').textContent = 'All modes and all study sessions are unlocked. Good luck!';
+      document.getElementById('actBtn').style.display = 'none';
+    }
+  } catch(e){}
+
+  // Subjects
+  try {
+    const d = await (await fetch('/api/questions/subjects?category=gst', { credentials:'include' })).json();
+    const subs = (d && d.subjects) || [];
+    const el = document.getElementById('subs');
+    el.innerHTML = subs.map(sub => `
+      <a class="sub" href="/topic-drill.html">
+        <div class="sd"><b>${sub.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</b><span>Drill topics in this course</span></div>
+        <div class="go">Practice →</div>
+      </a>`).join('') || '<div style="font-size:13px;color:var(--ink-soft);padding:4px 2px">Subjects will appear once questions are published.</div>';
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

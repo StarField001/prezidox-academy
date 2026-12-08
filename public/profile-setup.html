@@ -465,7 +465,7 @@ async function submitGst() {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Setup failed. Please try again.');
-    window.location.href = '/gst.html';
+    window.location.href = '/gst-dashboard.html';
   } catch (err) {
     showToast(err.message || 'Something went wrong. Please try again.', 'error');
     btn.disabled = false;

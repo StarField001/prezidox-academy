@@ -1301,6 +1301,8 @@ if(el('logoutBtn'))el('logoutBtn').addEventListener('click',async e=>{
     if(!res.ok){window.location.href='/login.html';return;}
     const {user}=await res.json();
     if(!user.profileComplete){window.location.href='/profile-setup.html';return;}
+    // GST students use their own dashboard.
+    if(user.examFocus==='gst'){window.location.replace('/gst-dashboard.html');return;}
     window.PX_USER=user;
 
     try{
