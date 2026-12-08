@@ -20,12 +20,14 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "blob:", "https://js.paystack.co", "https://cdnjs.cloudflare.com"],
       scriptSrcAttr: ["'unsafe-inline'"],
-      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-      fontSrc: ["'self'", "https://fonts.gstatic.com"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com"],
       imgSrc: ["'self'", "data:", "https:", "http:"],
-      connectSrc: ["'self'", "https://api.paystack.co"],
+      connectSrc: ["'self'", "https://api.paystack.co", "https://checkout.paystack.com", "https://cdnjs.cloudflare.com"],
+      frameSrc: ["'self'", "https://checkout.paystack.com", "https://js.paystack.co", "https://standard.paystack.co"],
+      workerSrc: ["'self'", "blob:", "https://cdnjs.cloudflare.com"],
     },
   },
   crossOriginEmbedderPolicy: false,
