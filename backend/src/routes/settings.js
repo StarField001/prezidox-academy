@@ -5,8 +5,8 @@ const DEFAULT_SETTINGS = {
   trialDurationHours: 48,
   maintenanceMode: false,
   announcementBanner: '',
-  subscriptionPrices: { unilag: 4500, jupeb: 4500, bundle: 8500, gst: 1000 },
-  subscriptionExpiry: { unilag: '2026-12-31', jupeb: '2026-12-31', bundle: '2026-12-31', gst: null },
+  subscriptionPrices: { unilag: 4500, gst: 1000 },
+  subscriptionExpiry: { unilag: null, gst: null }, // no expiry — lifetime access
   categoryStatus: { unilag: 'active', gst: 'active', jamb: 'coming_soon', waec: 'coming_soon', neco: 'coming_soon', jupeb: 'coming_soon' },
   promoCode: null,
   promoDiscount: 0,

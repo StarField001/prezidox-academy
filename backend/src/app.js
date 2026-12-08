@@ -107,6 +107,7 @@ app.use('/api/questions',    require('./routes/questions'));
 app.use('/api/sessions',     require('./routes/sessions'));
 app.use('/api/leaderboard',  require('./routes/leaderboard'));
 app.use('/api/payments',     require('./routes/payments'));
+app.use('/api/gst',          require('./routes/gstMaterials'));
 app.use('/api/blog',         require('./routes/blog'));
 app.use('/api',             profileSetupRoutes);
 app.use('/api',             dashboardRoutes);

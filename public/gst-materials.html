@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GST Study Materials · Prezidox Academy</title>
+<script>try{var t=localStorage.getItem('pzTheme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0B1F3A; --gold:#E5A100; --gold-bright:#F5B800; --gold-pale:#FFF8E6;
+  --ink:#1a2a40; --ink-soft:#5C5854; --surface:#ffffff; --surface-2:#F7F8FA;
+  --border:#E7E9EE; --green:#18A34A; --red:#DC2626; --r:14px;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
+}
+:root[data-theme="dark"]{
+  --navy:#0B1F3A; --ink:#E8EDF5; --ink-soft:#9fb0c7; --surface:#0f1b2e; --surface-2:#13233a;
+  --border:#22364f; --gold-pale:#1a2740;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--surface);color:var(--ink);line-height:1.5;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.top .back{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:10px}
+.top .back:hover{background:var(--surface-2)}
+.top h1{font-size:16px;font-weight:800;letter-spacing:-.01em;flex:1}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 80px}
+.lead{font-family:'DM Serif Display',serif;font-size:24px;color:var(--ink);margin-bottom:4px}
+.sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:13px;cursor:pointer;color:var(--ink-soft)}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grouplabel{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin:18px 2px 10px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
+.item:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:#d7dbe3}
+.item .ic{width:38px;height:38px;border-radius:9px;background:var(--gold-pale);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.item .mt{flex:1;min-width:0}
+.item .mt b{font-size:14.5px;font-weight:700;display:block}
+.item .mt span{font-size:12px;color:var(--ink-soft)}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;flex-shrink:0}
+.badge.free{background:rgba(24,163,74,.1);color:var(--green)}
+.badge.lock{background:var(--surface-2);color:var(--ink-soft);display:inline-flex;align-items:center;gap:4px}
+.hint{font-size:12.5px;color:var(--ink-soft);background:var(--gold-pale);border:1px solid #f0e4c0;border-radius:12px;padding:11px 13px;margin-bottom:16px}
+:root[data-theme="dark"] .hint{border-color:#2a3a55}
+/* viewer overlay */
+.viewer{position:fixed;inset:0;z-index:50;background:var(--surface-2);display:none;flex-direction:column}
+.viewer.open{display:flex}
+.vtop{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--surface);border-bottom:1px solid var(--border)}
+.vtop b{flex:1;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vclose{border:none;background:var(--surface-2);width:34px;height:34px;border-radius:9px;font-size:18px;cursor:pointer;color:var(--ink)}
+.pages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.pages canvas{max-width:100%;height:auto;box-shadow:var(--shadow);border-radius:4px;background:#fff}
+.vmsg{margin:auto;text-align:center;color:var(--ink-soft);font-size:14px;padding:30px}
+.btn-gold{display:inline-block;margin-top:14px;background:var(--gold);color:#1a1300;font-weight:800;padding:11px 20px;border-radius:11px;text-decoration:none;font-size:14px}
+.spin{width:26px;height:26px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:s 1s linear infinite;margin:40px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+.theme{border:1px solid var(--border);background:var(--surface);width:34px;height:34px;border-radius:9px;cursor:pointer;color:var(--ink);font-size:15px}
+</style>
+</head>
+<body>
+  <div class="top">
+    <a class="back" href="/gst-dashboard.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg>
+      Back
+    </a>
+    <h1>GST Study Materials</h1>
+    <button class="theme" id="themeBtn" aria-label="Toggle theme">◐</button>
+  </div>
+
+  <div class="wrap">
+    <div class="lead">Read your GST materials</div>
+    <div class="sub">Study sessions and helpful extras for your General Studies courses — read right here in the app.</div>
+    <div class="hint" id="freeHint">Sessions 1–3 are free to preview. Activate GST (₦1,000, one-time) to unlock all 15 sessions and the helpful extras.</div>
+
+    <div class="tabs" id="tabs"></div>
+    <div id="content"><div class="spin"></div></div>
+  </div>
+
+  <!-- PDF viewer -->
+  <div class="viewer" id="viewer" aria-modal="true" role="dialog">
+    <div class="vtop">
+      <button class="vclose" id="vclose" aria-label="Close">✕</button>
+      <b id="vtitle">—</b>
+    </div>
+    <div class="pages" id="pages"></div>
+  </div>
+
+<script src="/js/api.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+const tabsEl = document.getElementById('tabs');
+const contentEl = document.getElementById('content');
+let DATA = null, activeCourse = null;
+
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('pzTheme', next); } catch(e){}
+});
+
+function iconDoc(){return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>';}
+function lockSvg(){return '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 0h10.5a2.25 2.25 0 0 1 2.25 2.25v6.75a2.25 2.25 0 0 1-2.25 2.25H6.75a2.25 2.25 0 0 1-2.25-2.25v-6.75a2.25 2.25 0 0 1 2.25-2.25Z"/></svg>';}
+
+function renderCourse(c){
+  activeCourse = c.id;
+  [...tabsEl.children].forEach(t => t.classList.toggle('active', t.dataset.id === c.id));
+  const sessions = c.items.filter(i => i.type === 'session');
+  const extras   = c.items.filter(i => i.type === 'extra');
+  const row = (i) => `
+    <div class="item" data-course="${c.id}" data-file="${i.file}" data-unlocked="${i.unlocked}" data-title="${i.title.replace(/"/g,'&quot;')}">
+      <div class="ic">${iconDoc()}</div>
+      <div class="mt"><b>${i.title}</b><span>${c.name}</span></div>
+      ${i.free ? '<span class="badge free">Free</span>' : (i.unlocked ? '' : '<span class="badge lock">'+lockSvg()+' Locked</span>')}
+    </div>`;
+  contentEl.innerHTML =
+    '<div class="grouplabel">Study Sessions</div><div class="list">' + sessions.map(row).join('') +
+    '</div><div class="grouplabel">Helpful Extras</div><div class="list">' + extras.map(row).join('') + '</div>';
+  contentEl.querySelectorAll('.item').forEach(el => el.addEventListener('click', () => openItem(el)));
+}
+
+function openItem(el){
+  const course = el.dataset.course, file = el.dataset.file, title = el.dataset.title;
+  const unlocked = el.dataset.unlocked === 'true';
+  const viewer = document.getElementById('viewer');
+  const pages = document.getElementById('pages');
+  document.getElementById('vtitle').textContent = title;
+  pages.innerHTML = '';
+  viewer.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  if (!unlocked){
+    pages.innerHTML = '<div class="vmsg"><div style="font-weight:700;color:var(--ink);font-size:16px;margin-bottom:6px">This material is locked</div>Activate GST to read all 15 sessions and the helpful extras.<br><a class="btn-gold" href="/gst.html">Activate GST — ₦1,000</a></div>';
+    return;
+  }
+  pages.innerHTML = '<div class="spin"></div>';
+  const url = '/api/gst/materials/' + course + '/' + file;
+  pdfjsLib.getDocument({ url, withCredentials: true }).promise.then(async (pdf) => {
+    pages.innerHTML = '';
+    for (let n = 1; n <= pdf.numPages; n++){
+      const page = await pdf.getPage(n);
+      const vw = Math.min(pages.clientWidth - 28, 900);
+      const base = page.getViewport({ scale: 1 });
+      const scale = vw / base.width;
+      const vp = page.getViewport({ scale: Math.max(scale, 0.3) });
+      const canvas = document.createElement('canvas');
+      canvas.width = vp.width; canvas.height = vp.height;
+      pages.appendChild(canvas);
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+    }
+  }).catch(err => {
+    pages.innerHTML = '<div class="vmsg">Could not load this material. Please try again.</div>';
+  });
+}
+
+document.getElementById('vclose').addEventListener('click', () => {
+  document.getElementById('viewer').classList.remove('open');
+  document.body.style.overflow = '';
+  document.getElementById('pages').innerHTML = '';
+});
+
+(async function init(){
+  try{
+    const r = await fetch('/api/gst/materials', { credentials: 'include' });
+    if (r.status === 401){ location.href = '/login.html?next=/gst-materials.html'; return; }
+    DATA = await r.json();
+    if (DATA.gstActive) document.getElementById('freeHint').style.display = 'none';
+    tabsEl.innerHTML = DATA.courses.map((c,i) =>
+      `<div class="tab${i===0?' active':''}" data-id="${c.id}">${c.id.toUpperCase()}</div>`).join('');
+    tabsEl.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+      renderCourse(DATA.courses.find(c => c.id === t.dataset.id));
+    }));
+    renderCourse(DATA.courses[0]);
+  }catch(e){
+    contentEl.innerHTML = '<div class="vmsg">Could not load materials. Please refresh.</div>';
+  }
+})();
+</script>
+</body>
+</html>

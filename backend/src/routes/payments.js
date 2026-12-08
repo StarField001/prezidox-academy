@@ -189,7 +189,8 @@ async function activateSubscription(paystackData) {
       paystackRef: reference,
       amountPaid: amount,
       paidAt:     new Date(),
-      expiresAt:  new Date(planConfig.expiresAt),
+      // No expiry: lifetime access (sentinel far-future date keeps `expiresAt > now` checks true).
+      expiresAt:  planConfig.expiresAt ? new Date(planConfig.expiresAt) : new Date('2999-12-31T23:59:59Z'),
     },
     create: {
       userId,
@@ -198,7 +199,7 @@ async function activateSubscription(paystackData) {
       paystackRef: reference,
       amountPaid: amount,
       paidAt:     new Date(),
-      expiresAt:  new Date(planConfig.expiresAt),
+      expiresAt:  planConfig.expiresAt ? new Date(planConfig.expiresAt) : new Date('2999-12-31T23:59:59Z'),
     },
     include: { user: true },
   });

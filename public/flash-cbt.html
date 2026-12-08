@@ -488,7 +488,7 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;
 
 function initPreExamScreen() {
   const u = PX_USER;
-  const focus = (u.examFocus === 'oau') ? 'oau' : 'unilag';
+  const focus = u.examFocus || 'unilag';
   const exam = EXAMS[focus];
   const subjects = u.selectedSubjects || [];
 

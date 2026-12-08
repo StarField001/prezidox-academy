@@ -4,16 +4,14 @@ const crypto = require('crypto');
 const PAYSTACK_SECRET = process.env.PAYSTACK_SECRET_KEY;
 
 // ─── PLAN CONFIG ──────────────────────────────────────
+// Two independent pipelines: UNILAG Post-UTME (a Subscription) and GST (an
+// Entitlement). They never touch each other — a student can buy either or both.
+// No expiry for now: payments do not lapse (expiresAt null = lifetime access).
 const PLANS = {
   unilag: {
     name:      'UNILAG Post-UTME 2026',
     amount:    450000, // in kobo (₦4,500)
-    expiresAt: process.env.UNILAG_2026_EXPIRY || '2026-12-31T23:59:59Z',
-  },
-  bundle: {
-    name:      'All Exams 2026 Bundle',
-    amount:    850000, // ₦8,500
-    expiresAt: process.env.BUNDLE_2026_EXPIRY || '2026-12-31T23:59:59Z',
+    expiresAt: null,   // no expiry
   },
   // Standalone paid add-on — activates an Entitlement, not a Subscription.
   gst: {

@@ -183,19 +183,6 @@
             <div class="plan-feat"><div class="plan-feat-ic"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div>Leaderboard participation</div>
           </div>
         </div>
-        <div class="plan-card popular" id="planBundle" onclick="selectPlan('bundle')">
-          <div class="popular-badge">Best Value</div>
-          <div class="plan-name">All Exams 2026 Bundle</div>
-          <div class="plan-desc">UNILAG and all future 2026 categories as they become available</div>
-          <div class="plan-price">₦8,500</div>
-          <div class="plan-period">One-time payment</div>
-          <div class="plan-features">
-            <div class="plan-feat"><div class="plan-feat-ic"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div>Everything in individual plans</div>
-            <div class="plan-feat"><div class="plan-feat-ic"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div>All exam categories</div>
-            <div class="plan-feat"><div class="plan-feat-ic"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div>JAMB, WAEC, NECO when live</div>
-            <div class="plan-feat"><div class="plan-feat-ic"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></div>Priority support</div>
-          </div>
-        </div>
       </div>
 
       <button class="pay-btn" id="payBtn">
@@ -216,7 +203,7 @@
 
 <script>
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-const PLAN_LABELS = { unilag:'UNILAG Post-UTME 2026', bundle:'All Exams 2026 Bundle' };
+const PLAN_LABELS = { unilag:'UNILAG Post-UTME 2026' };
 let selectedPlan = 'unilag';
 let payInFlight = false;
 
@@ -398,7 +385,7 @@ payBtn.addEventListener('click', async () => {
     document.getElementById('sbUname').textContent = name;
     document.getElementById('sbAv').textContent = initials;
     document.getElementById('topAv').textContent = initials;
-    const focus = u.examFocus === 'bundle' ? 'All Exams 2026' : 'UNILAG Post-UTME';
+    const focus = 'UNILAG Post-UTME';
     document.getElementById('sbUrole').textContent = focus;
     if (u.examFocus && PLAN_LABELS[u.examFocus]) selectPlan(u.examFocus);
   } catch(e) { /* identity is non-critical */ }
@@ -413,7 +400,6 @@ payBtn.addEventListener('click', async () => {
         if (el && prices[plan] != null) el.textContent = '₦' + Number(prices[plan]).toLocaleString('en-NG');
       };
       setP('planUnilag', 'unilag');
-      setP('planBundle', 'bundle');
     }
   } catch(e) { /* keep default displayed prices */ }
 
