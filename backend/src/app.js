@@ -166,6 +166,16 @@ const server = http.createServer(app);
 initWebSocket(server);
 initCronJobs();
 
+// Self-healing schema guard: ensure migration-created tables/columns exist,
+// so the app never 500s because a migration didn't apply on the host.
+(async () => {
+  try {
+    const prisma = require('./utils/prisma');
+    const { ensureSchema } = require('./utils/ensureSchema');
+    await ensureSchema(prisma);
+  } catch (e) { console.error('[boot] ensureSchema error:', e.message); }
+})();
+
 if (require.main === module) {
   server.listen(PORT, () => {
     console.log(`

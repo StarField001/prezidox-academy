@@ -12,10 +12,22 @@ async function requireAuth(req, res, next) {
     }
 
     const decoded = verifyToken(token);
-    const user = await prisma.user.findUnique({
-      where: { id: decoded.userId },
-      include: { subscription: true, entitlements: true },
-    });
+    let user;
+    try {
+      user = await prisma.user.findUnique({
+        where: { id: decoded.userId },
+        include: { subscription: true, entitlements: true },
+      });
+    } catch (e) {
+      // Resilience: if the Entitlement relation/table isn't available yet
+      // (e.g. a migration hasn't applied), still authenticate without it
+      // instead of 500-ing every logged-in request.
+      user = await prisma.user.findUnique({
+        where: { id: decoded.userId },
+        include: { subscription: true },
+      });
+      if (user) user.entitlements = [];
+    }
 
     if (!user) {
       return res.status(401).json({ error: 'User not found.' });
