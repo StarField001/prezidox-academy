@@ -78,18 +78,26 @@ router.post('/initialize', requireAuth, paymentLimiter, async (req, res, next) =
 router.get('/callback', async (req, res, next) => {
   try {
     const { ref } = req.query;
-    if (!ref) return res.redirect('/subscription.html?status=failed');
+    // This redirect-flow callback is used by GST activation (gst.html). Route
+    // failures/success to the right page per plan so GST users aren't bounced to
+    // the Post-UTME subscription page.
+    if (!ref) return res.redirect('/gst.html?status=failed');
 
     const response = await verifyTransaction(ref);
+    const plan = response && response.data && response.data.metadata && response.data.metadata.plan;
+    const isGst = !plan || plan === 'gst'; // default to the GST page (this is the GST flow)
+    const failUrl = isGst ? '/gst.html?status=failed' : '/subscription.html?status=failed';
+    const okUrl   = isGst ? '/gst-dashboard.html?activated=1' : '/dashboard.html?subscribed=1';
+
     if (!response.status || response.data.status !== 'success') {
-      return res.redirect('/subscription.html?status=failed');
+      return res.redirect(failUrl);
     }
 
     await activateSubscription(response.data);
-    res.redirect('/dashboard.html?subscribed=1');
+    res.redirect(okUrl);
   } catch (err) {
     console.error('Payment callback error:', err);
-    res.redirect('/subscription.html?status=error');
+    res.redirect('/gst.html?status=error');
   }
 });
 

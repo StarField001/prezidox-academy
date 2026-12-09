@@ -584,7 +584,7 @@ async function answerBurst(selected) {
   // Fetch the correct answer (kept server-side by design)
   let correct = null;
   try {
-    const ansData = await PX.get('/questions/'+encodeURIComponent(q.id)+'/answer');
+    const ansData = await PX.get('/questions/'+encodeURIComponent(q.id)+'/answer?category='+encodeURIComponent(PX_USER.examFocus||'unilag'));
     correct = ansData ? ansData.answer : null;
   } catch(e) {}
 

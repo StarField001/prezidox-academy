@@ -742,9 +742,15 @@ async function initExam() {
     list = await fetchQuestions();
   } catch (e) {
     if (e.code === 403) {
-      showNotice(ICON_LOCK, 'Access required',
-        'Your trial or subscription has ended. Subscribe to keep practising with the full question bank.',
-        'View plans', () => { window.location.href = 'subscription.html'; });
+      if (CATEGORY === 'gst') {
+        showNotice(ICON_LOCK, 'Activate GST to practise',
+          'GST CBT Practice is a one-time ₦1,000 activation. Activate to unlock the full GST question bank.',
+          'Activate GST', () => { window.location.href = 'gst.html'; });
+      } else {
+        showNotice(ICON_LOCK, 'Access required',
+          'Your trial or subscription has ended. Subscribe to keep practising with the full question bank.',
+          'View plans', () => { window.location.href = 'subscription.html'; });
+      }
     } else {
       showNotice(ICON_WARN, 'Could not load questions',
         'Something went wrong while loading your exam. Please check your connection and try again.',
@@ -754,9 +760,11 @@ async function initExam() {
   }
 
   if (!list.length) {
+    const backUrl = CATEGORY === 'gst' ? 'gst-cbt-setup.html'
+                  : MODE === 'custom' ? 'custom-setup.html' : 'dashboard.html';
     showNotice(ICON_EMPTY, 'No questions available',
       'There are no questions for this selection yet. Try different subjects or a different year.',
-      'Back to setup', () => { window.location.href = MODE === 'custom' ? 'custom-setup.html' : 'dashboard.html'; });
+      'Back to setup', () => { window.location.href = backUrl; });
     return;
   }
 

@@ -665,7 +665,7 @@ async function answerDrill(selected) {
   // Fetch the correct answer (kept server-side by design)
   let correctAnswer = null, serverExplanation = null;
   try {
-    const ansData = await PX.get('/questions/'+encodeURIComponent(q.id)+'/answer');
+    const ansData = await PX.get('/questions/'+encodeURIComponent(q.id)+'/answer?category='+encodeURIComponent(PX_USER.examFocus||'unilag'));
     if (ansData) { correctAnswer = ansData.answer || null; serverExplanation = ansData.explanation || null; }
   } catch(e) {}
 
