@@ -376,8 +376,15 @@
       }
 
       const data = await res.json().catch(() => null);
-      const needsProfile = data && data.user && data.user.profileComplete === false;
-      window.location.href = needsProfile ? 'profile-setup.html' : 'dashboard.html';
+      const user = data && data.user ? data.user : null;
+      // Seed the exam-focus cache so the dashboard + nav paint the right exam instantly (no flash/loop).
+      try { if (user && user.examFocus) localStorage.setItem('pzExamFocus', user.examFocus); } catch (e) {}
+      const needsProfile = user && user.profileComplete === false;
+      let dest;
+      if (needsProfile) dest = 'profile-setup.html';
+      else if (user && user.examFocus === 'gst') dest = 'gst-dashboard.html';
+      else dest = 'dashboard.html';
+      window.location.href = dest;
     } catch (err) {
       alert.classList.add('show');
       alert.textContent = 'Network error. Please try again.';

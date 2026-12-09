@@ -63,7 +63,7 @@ router.post('/create', async (req, res, next) => {
       querySubject = 'General Knowledge';
     }
 
-    const where = { subject: querySubject };
+    const where = { subject: querySubject, published: true };
     if (queryCategory) where.category = queryCategory;
     const allQs = await prisma.question.findMany({
       where,
@@ -344,7 +344,7 @@ router.post('/quick', async (req, res, next) => {
       querySubject = 'General Knowledge';
     }
 
-    const where = { subject: querySubject };
+    const where = { subject: querySubject, published: true };
     if (queryCategory) where.category = queryCategory;
     const allQs = await prisma.question.findMany({
       where,

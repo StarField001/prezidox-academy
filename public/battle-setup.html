@@ -201,16 +201,27 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;',
     document.querySelectorAll('#sbAv,#topAv').forEach(e=>e.textContent=initials);
     el('sbUname').textContent=((user.firstName||'')+' '+(user.lastName||'')).trim();
     el('sbRole').textContent=(user.examFocus==='gst'?'UNILAG GST · 2026':(user.examFocus==='oau'?'OAU':'UNILAG')+' Post-UTME · 2026');
-    populateSubjects();
+    await populateSubjects();
     // Deep-link: ?subject=X preselects AI battle with that subject (rematch flow)
     const pre=new URLSearchParams(location.search).get('subject');
-    if(pre&&DB_SUBJECTS.includes(pre)){ selectMode('ai'); const s=el('aiSubject'); for(let i=0;i<s.options.length;i++){if(s.options[i].value===pre){s.selectedIndex=i;break;}} }
+    if(pre){ const s=el('aiSubject'); let hit=false; for(let i=0;i<s.options.length;i++){if(s.options[i].value===pre){s.selectedIndex=i;hit=true;break;}} if(hit){selectMode('ai');} }
   }catch(e){window.location.href='/login.html';}
 })();
 
-function populateSubjects(){
-  const own=(window.PX_USER?.selectedSubjects||[]).filter(s=>DB_SUBJECTS.includes(s));
-  const subs=own.length?own:DB_SUBJECTS;
+async function populateSubjects(){
+  const focus=window.PX_USER?.examFocus||'unilag';
+  let subs=[];
+  // GST has its own subject set; fetch the live list so the battle pool is never empty.
+  if(focus==='gst'){
+    try{
+      const r=await fetch('/api/questions/subjects?category=gst',{credentials:'include'});
+      if(r.ok){ const d=await r.json(); subs=(d.subjects||[]).filter(Boolean); }
+    }catch(e){}
+  } else {
+    const own=(window.PX_USER?.selectedSubjects||[]).filter(s=>DB_SUBJECTS.includes(s));
+    subs=own.length?own:DB_SUBJECTS;
+  }
+  if(!subs.length) subs=DB_SUBJECTS;
   ['aiSubject','friendSubject'].forEach(id=>{el(id).innerHTML=subs.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');});
 }
 

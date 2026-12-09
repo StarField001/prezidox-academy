@@ -78,6 +78,15 @@
     .btn-spinner{width:16px;height:16px;border:2px solid rgba(11,31,58,.3);border-top-color:var(--ink);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
     @keyframes spin{to{transform:rotate(360deg)}}
     .pre-note{font-size:11.5px;color:rgba(255,255,255,.4);margin-top:14px}
+    /* COUNT SELECTOR */
+    .burst-config{margin-bottom:24px;text-align:left}
+    .bc-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:10px}
+    .bc-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .bc-chip{min-height:52px;border-radius:var(--r-md);border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#fff;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;transition:all .13s}
+    .bc-chip:hover{border-color:var(--gold);background:rgba(229,161,0,.08)}
+    .bc-chip.active{border-color:var(--gold);background:rgba(229,161,0,.18);color:var(--gold-bright)}
+    .bc-hint{font-size:12.5px;color:rgba(255,255,255,.55);margin-top:11px;text-align:center}
+    .bc-hint b{color:var(--gold-bright);font-weight:700}
 
     /* COUNTDOWN */
     .countdown-screen{flex:1;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px}
@@ -246,11 +255,21 @@
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
         </div>
         <h1 class="pre-burst-title">Speed Burst</h1>
-        <p class="pre-burst-sub">20 questions. 30 seconds each. No going back.<br>Train the pace the real exam demands.</p>
+        <p class="pre-burst-sub">Pick your pace. Fast-fire questions, one shot each, no going back.<br>Train the speed the real exam demands.</p>
         <div class="pre-rules">
-          <div class="pre-rule"><div class="pre-rule-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>30 seconds per question. The ring turns red for the last 10.</div>
+          <div class="pre-rule"><div class="pre-rule-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>A tight timer per question. The ring turns red as time runs low.</div>
           <div class="pre-rule"><div class="pre-rule-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></div>No going back. Unanswered questions count as wrong.</div>
           <div class="pre-rule"><div class="pre-rule-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg></div>Questions from all your subjects, mixed and shuffled.</div>
+        </div>
+        <div class="burst-config">
+          <div class="bc-label">How many questions?</div>
+          <div class="bc-chips" id="countChips">
+            <button type="button" class="bc-chip" data-count="10">10</button>
+            <button type="button" class="bc-chip active" data-count="20">20</button>
+            <button type="button" class="bc-chip" data-count="30">30</button>
+            <button type="button" class="bc-chip" data-count="50">50</button>
+          </div>
+          <div class="bc-hint" id="bcHint"></div>
         </div>
         <button class="start-burst-btn" id="startBurstBtn">Start Speed Burst</button>
         <p class="pre-note">Answers flash green or red for an instant, then the next question snaps in.</p>
@@ -266,7 +285,7 @@
     <!-- BURST SCREEN -->
     <div class="burst-screen" id="burstScreen">
       <div class="burst-header">
-        <div class="burst-qnum" id="burstQNum">Question 1 of 20</div>
+        <div class="burst-qnum" id="burstQNum">Question 1</div>
         <div class="burst-stats">
           <div class="burst-stat">Correct: <span class="ok" id="liveCorrect">0</span></div>
           <div class="burst-stat">Wrong: <span class="bad" id="liveWrong">0</span></div>
@@ -302,7 +321,7 @@
     <div class="end-screen" id="endScreen">
       <div class="end-inner screen-in">
         <div class="end-eyebrow">Burst complete</div>
-        <div class="end-score" id="endScore">--/20</div>
+        <div class="end-score" id="endScore">--</div>
         <div class="end-sub" id="endSub">--% accuracy</div>
         <div class="end-rating" id="endRating" style="display:none"></div>
         <div class="end-stats" id="endStats"></div>
@@ -351,9 +370,29 @@
 </div>
 
 <script>
-const TOTAL = 20;
-const TIME_PER_Q = 30;
+// Speed Burst is customizable: the student picks how many questions, and the
+// app derives a suitable per-question time automatically (more questions = tighter pace).
+let TOTAL = 20;
+let TIME_PER_Q = 15;
 const CIRCUMFERENCE = 226.2; // 2πr, r=36
+
+// Auto-timer: seconds allowed per question, based on the chosen count.
+function perQFor(count){
+  if (count <= 10) return 20;
+  if (count <= 20) return 15;
+  if (count <= 30) return 12;
+  return 10;
+}
+function fmtTotal(secs){
+  const m = Math.floor(secs/60), s = secs%60;
+  return m ? (m+' min'+(s?' '+s+'s':'')) : (s+'s');
+}
+function applyCount(count){
+  TOTAL = count;
+  TIME_PER_Q = perQFor(count);
+  const hint = document.getElementById('bcHint');
+  if (hint) hint.innerHTML = '<b>'+TIME_PER_Q+'s</b> per question · total about <b>'+fmtTotal(TOTAL*TIME_PER_Q)+'</b>';
+}
 
 let PX_USER = null;
 let questions = [];
@@ -389,6 +428,16 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;
     el('sbRole').textContent = (u.examFocus==='gst'?'UNILAG GST · 2026':(u.examFocus==='gst'?'UNILAG GST · 2026':(u.examFocus==='oau'?'OAU':'UNILAG')+' Post-UTME · 2026'));
   } catch(e) { window.location.href = '/login.html'; }
 })();
+
+// Question-count selector: set the active chip and recompute the auto-timer.
+applyCount(TOTAL);
+el('countChips').addEventListener('click', e => {
+  const chip = e.target.closest('.bc-chip');
+  if (!chip) return;
+  document.querySelectorAll('.bc-chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  applyCount(parseInt(chip.dataset.count, 10) || 20);
+});
 
 el('startBurstBtn').addEventListener('click', loadAndStart);
 el('tryAgainBtn').addEventListener('click', () => {
@@ -512,11 +561,14 @@ function updateTimerDisplay(secs) {
   const fill = el('timerFill');
   num.textContent = secs;
   fill.style.strokeDashoffset = CIRCUMFERENCE * (1 - secs / TIME_PER_Q);
-  if (secs <= 10) {            // spec: ring turns red in the last 10 seconds
+  // Thresholds scale with the per-question time so the ring warns proportionally.
+  const redAt = Math.max(3, Math.round(TIME_PER_Q * 0.33));
+  const amberAt = Math.max(redAt + 1, Math.round(TIME_PER_Q * 0.5));
+  if (secs <= redAt) {
     fill.style.stroke = '#f87171';
     num.className = 'timer-num red';
   } else {
-    fill.style.stroke = secs <= 15 ? '#F5B800' : '#4ade80';
+    fill.style.stroke = secs <= amberAt ? '#F5B800' : '#4ade80';
     num.className = 'timer-num';
   }
 }
@@ -687,7 +739,7 @@ async function loadSpeedLeaderboard() {
             <span style="font-weight:${isSelf ? '700' : '500'};color:${isSelf ? 'var(--gold-bright)' : '#fff'}">${esc(row.name)} ${isSelf ? '(You)' : ''}</span>
           </div>
           <div style="display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums;font-weight:600">
-            <span>${row.score}/20</span>
+            <span>${row.score} pts</span>
             <span style="color:rgba(255,255,255,.5)">${row.accuracy}%</span>
             <span style="color:var(--gold-bright)">${row.avgTime.toFixed(1)}s</span>
             <span style="font-size:10px;color:rgba(255,255,255,.3);font-weight:400">${formattedDate}</span>
