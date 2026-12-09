@@ -152,15 +152,26 @@ async function openItem(el){
   try {
     const pdf = await pdfjsLib.getDocument({ url, withCredentials: true }).promise;
     pages.innerHTML = '';
+    // Render at device resolution so text is crisp on retina/phone screens.
+    // Rendering at CSS size only (ignoring devicePixelRatio) is what made the
+    // notes look blurry: the browser then upscales a low-res canvas.
+    const DPR = Math.min(window.devicePixelRatio || 1, 3);
     for (let n = 1; n <= pdf.numPages; n++){
       const page = await pdf.getPage(n);
       const vw = Math.min(pages.clientWidth - 28, 900);
       const base = page.getViewport({ scale: 1 });
       const vp = page.getViewport({ scale: Math.max(vw / base.width, 0.3) });
       const canvas = document.createElement('canvas');
-      canvas.width = vp.width; canvas.height = vp.height;
+      // Backing store in device pixels; CSS width stays logical (height:auto keeps ratio).
+      canvas.width  = Math.floor(vp.width  * DPR);
+      canvas.height = Math.floor(vp.height * DPR);
+      canvas.style.width = Math.floor(vp.width) + 'px';
       pages.appendChild(canvas);
-      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      await page.render({
+        canvasContext: canvas.getContext('2d'),
+        viewport: vp,
+        transform: DPR !== 1 ? [DPR, 0, 0, DPR, 0, 0] : undefined,
+      }).promise;
     }
     if (!pdf.numPages) pages.innerHTML = '<div class="vmsg">This material appears to be empty.</div>';
   } catch (err) {
