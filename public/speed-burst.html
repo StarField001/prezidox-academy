@@ -412,6 +412,15 @@ const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// Randomise which letter the correct answer sits under (stored bank skews toward "A").
+function shuffleArr(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function optOrder(q){
+  if (!q._order){
+    const keys = ['A','B','C','D'].filter(k => (q['option'+k] == null ? '' : String(q['option'+k])).trim() !== '');
+    q._order = shuffleArr(keys);
+  }
+  return q._order;
+}
 
 (async () => {
   try {
@@ -521,11 +530,14 @@ function showBurstQuestion() {
   el('burstQNum').textContent = 'Question '+(currentQ+1)+' of '+questions.length;
   el('burstQText').textContent = q.question || '';
 
-  el('burstOptions').innerHTML = ['A','B','C','D'].map(key => `
-    <button class="burst-opt" data-key="${key}">
-      <span class="burst-opt-key">${key}</span>
-      <span class="burst-opt-text">${esc(q['option'+key])}</span>
-    </button>`).join('');
+  el('burstOptions').innerHTML = optOrder(q).map((orig,i) => {
+    const disp = ['A','B','C','D'][i];
+    return `
+    <button class="burst-opt" data-disp="${disp}" data-orig="${orig}">
+      <span class="burst-opt-key">${disp}</span>
+      <span class="burst-opt-text">${esc(q['option'+orig])}</span>
+    </button>`;
+  }).join('');
 
   // instant snap: no per-question transition delay (speed is the point)
   updateTimerDisplay(TIME_PER_Q);
@@ -535,14 +547,17 @@ function showBurstQuestion() {
 
 el('burstOptions').addEventListener('click', e => {
   const opt = e.target.closest('.burst-opt');
-  if (opt && !locked) answerBurst(opt.dataset.key);
+  if (opt && !locked) answerBurst(opt.dataset.orig);
 });
 document.addEventListener('keydown', e => {
   if (locked || !el('burstScreen').classList.contains('show')) return;
   if (e.target.matches('input,textarea,select')) return;
-  const map = { a:'A', b:'B', c:'C', d:'D', '1':'A', '2':'B', '3':'C', '4':'D' };
-  const key = map[e.key.toLowerCase()];
-  if (key) { e.preventDefault(); answerBurst(key); }
+  const idxMap = { a:0, b:1, c:2, d:3, '1':0, '2':1, '3':2, '4':3 };
+  const idx = idxMap[e.key.toLowerCase()];
+  if (idx != null) {
+    const order = optOrder(questions[currentQ]);
+    if (order[idx]) { e.preventDefault(); answerBurst(order[idx]); }
+  }
 });
 
 function tickTimer() {
@@ -612,7 +627,7 @@ async function answerBurst(selected) {
 
   // Brief flash of correct/wrong, then snap to next (spec)
   opts.forEach(opt => {
-    const key = opt.dataset.key;
+    const key = opt.dataset.orig;
     if (key === correct) opt.classList.add('correct');
     else if (key === selected && !isCorrect) opt.classList.add('wrong');
     else opt.classList.add('dim');

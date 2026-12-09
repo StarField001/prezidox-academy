@@ -385,8 +385,18 @@ async function apiGet(path) {
 function shuffleInPlace(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 
 function normalizeQuestion(q){
+  // Shuffle option order per question so the correct answer isn't always under the
+  // same letter (the stored bank is skewed toward "A"). optMap maps the displayed
+  // position (0=A,1=B,…) back to the original position so scoring stays correct.
+  const raw = [q.optionA, q.optionB, q.optionC, q.optionD];
+  const pairs = raw
+    .map((text, i) => ({ text, orig: i }))
+    .filter(p => p.text != null && String(p.text).trim() !== '');
+  shuffleInPlace(pairs);
   return { id:q.id, subject:q.subject, topic:q.topic, year:q.year,
-           question:q.question, options:[q.optionA, q.optionB, q.optionC, q.optionD],
+           question:q.question,
+           options: pairs.map(p => p.text),
+           optMap:  pairs.map(p => p.orig),
            // explanation only present for topic mode responses
            explanation: q.explanation || '' };
 }
@@ -543,9 +553,10 @@ async function showAnswer() {
   try {
     const data = await getAnswerData(q.id);
     if (idxAtRequest !== currentIdx) return; // user navigated away while fetching
-    const correctIdx = LETTERS.indexOf(String(data.answer || '').toUpperCase());
+    const correctOrig = LETTERS.indexOf(String(data.answer || '').toUpperCase());
+    const correctDisplay = q.optMap ? q.optMap.indexOf(correctOrig) : correctOrig;
     document.querySelectorAll('.option').forEach((o, i) => {
-      if (i === correctIdx) o.classList.add('correct');
+      if (i === correctDisplay) o.classList.add('correct');
       else if (answers[currentIdx] === i) o.classList.add('wrong');
     });
     if (data.explanation) {
@@ -666,7 +677,10 @@ function finalSubmit() {
   // API contract: answers keyed by real question id -> { selected: 'A' }. Scoring happens server-side.
   const answerMap = {};
   QUESTIONS.forEach((q, i) => {
-    if (answers[i] !== undefined) answerMap[q.id] = { selected: LETTERS[answers[i]] };
+    if (answers[i] !== undefined) {
+      const origIdx = q.optMap ? q.optMap[answers[i]] : answers[i];
+      answerMap[q.id] = { selected: LETTERS[origIdx] };
+    }
   });
   const timeTaken = Math.max(1, Math.round((Date.now() - startTime) / 1000));
   const subjects = (Array.isArray(customConfig.subjects) && customConfig.subjects.length) ? customConfig.subjects : [SUBJECT];

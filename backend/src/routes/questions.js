@@ -158,7 +158,7 @@ router.get('/subjects', requireExamAccess, async (req, res, next) => {
 
     const queryCategory = category === 'oau' ? 'unilag' : category;
     const subjects = await prisma.question.findMany({
-      where:   { category: queryCategory, subject: { not: null }, published: true },
+      where:   { category: queryCategory, published: true },
       select:  { subject: true },
       distinct: ['subject'],
       orderBy: { subject: 'asc' },
@@ -240,7 +240,7 @@ router.get('/debug', requireAuth, async (req, res, next) => {
     const nullTopics = await prisma.question.count({ where: { ...where, topic: null } });
     const emptyTopics = await prisma.question.count({ where: { ...where, topic: '' } });
     const sampleTopics = await prisma.question.findMany({
-      where: { ...where, topic: { not: null } },
+      where: { ...where },
       select: { topic: true },
       distinct: ['topic'],
       take: 20,
@@ -271,7 +271,6 @@ router.get('/years', requireExamAccess, async (req, res, next) => {
 
     const queryCategory = category === 'oau' ? 'unilag' : category;
     const where = { category: queryCategory, published: true };
-    where.year = { not: null };
 
     const yearsData = await prisma.question.findMany({
       where,
