@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GST CBT Setup · Prezidox Academy</title>
+<script>try{var t=localStorage.getItem('pzTheme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0B1F3A; --navy-light:#1e3f6e; --gold:#E5A100; --gold-bright:#F5B800; --gold-pale:#FFF8E6;
+  --ink:#1a2a40; --ink-soft:#5C5854; --surface:#ffffff; --surface-2:#F7F8FA;
+  --border:#E7E9EE; --green:#18A34A; --red:#DC2626; --r:16px;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.07);
+}
+:root[data-theme="dark"]{--ink:#E8EDF5;--ink-soft:#9fb0c7;--surface:#0f1b2e;--surface-2:#13233a;--border:#22364f;--gold-pale:#1a2740;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--surface-2);color:var(--ink);line-height:1.5;-webkit-tap-highlight-color:transparent;padding-bottom:96px}
+a{text-decoration:none;color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em;flex:1}
+.brand .logo{width:28px;height:28px;border-radius:7px;background:var(--navy);color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:15px}
+.back{border:1px solid var(--border);background:var(--surface);height:34px;padding:0 12px;border-radius:9px;cursor:pointer;color:var(--ink);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;border-radius:var(--r);padding:20px;margin-bottom:18px}
+.hero .tag{display:inline-block;background:rgba(245,184,0,.18);color:var(--gold-bright);font-size:11px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:999px;text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-family:'DM Serif Display',serif;font-size:24px;font-weight:400;line-height:1.15}
+.hero p{font-size:13.5px;color:#c6d2e4;margin-top:6px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.card-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:4px}
+.card-title .n{width:24px;height:24px;border-radius:7px;background:var(--gold-pale);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.card-sub{font-size:12.5px;color:var(--ink-soft);margin:0 0 14px 34px}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{border:1.5px solid var(--border);background:var(--surface);color:var(--ink);border-radius:11px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;min-width:58px;min-height:44px;text-align:center;transition:all .12s;user-select:none}
+.pill:hover{border-color:var(--gold)}
+.pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme="dark"] .pill.active{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.custom-wrap{margin-top:12px}
+.custom-wrap label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+input[type=number]{width:100%;max-width:220px;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font:16px 'Inter',sans-serif;color:var(--ink);background:var(--surface);outline:none}
+input[type=number]:focus{border-color:var(--navy)}
+.summary{background:var(--gold-pale);border:1px solid #f0e4c0;border-radius:var(--r);padding:15px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+:root[data-theme="dark"] .summary{border-color:#2a3a55}
+.chip{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700}
+.chip.gold{background:var(--navy);color:var(--gold-bright);border-color:var(--navy)}
+.start{position:fixed;bottom:0;left:0;right:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--border)}
+.start-inner{max-width:720px;margin:0 auto}
+.start-btn{width:100%;background:var(--gold);color:#1a1300;font-weight:800;font-size:16px;padding:15px;border:none;border-radius:13px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(229,161,0,.3)}
+.start-btn:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.note{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:8px}
+.lock{display:none;background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.25);color:var(--red);border-radius:12px;padding:13px 15px;font-size:13px;font-weight:600;margin-bottom:14px}
+.lock a{color:var(--gold);font-weight:800;text-decoration:underline}
+@media(max-width:520px){.hero h1{font-size:21px}.pill{flex:1;min-width:0}}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><span class="logo">P</span> Prezidox · GST</div>
+    <a class="back" href="/gst-dashboard.html">← Back</a>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <span class="tag">UNILAG GST · CBT</span>
+      <h1>Set up your GST CBT</h1>
+      <p>Choose how many questions you want and how long you have. Questions are drawn from your GST courses.</p>
+    </div>
+
+    <div class="lock" id="lockMsg">
+      Practice is locked. <a href="/gst.html">Activate GST for ₦1,000</a> to run full CBT sessions.
+    </div>
+
+    <!-- Number of questions -->
+    <div class="card">
+      <div class="card-title"><span class="n">1</span>Number of questions</div>
+      <p class="card-sub">Pick between 10 and 100 questions.</p>
+      <div class="pills" id="countPills">
+        <div class="pill" data-val="10">10</div>
+        <div class="pill active" data-val="20">20</div>
+        <div class="pill" data-val="40">40</div>
+        <div class="pill" data-val="60">60</div>
+        <div class="pill" data-val="100">100</div>
+        <div class="pill" data-val="custom">Custom</div>
+      </div>
+      <div class="custom-wrap" id="countCustomWrap" style="display:none">
+        <label for="countCustom">Enter a number (10–100)</label>
+        <input type="number" id="countCustom" min="10" max="100" value="30" inputmode="numeric"/>
+      </div>
+    </div>
+
+    <!-- Timer -->
+    <div class="card">
+      <div class="card-title"><span class="n">2</span>Timer</div>
+      <p class="card-sub">How long do you want the session to last?</p>
+      <div class="pills" id="timerPills">
+        <div class="pill" data-val="10">10 min</div>
+        <div class="pill" data-val="20">20 min</div>
+        <div class="pill active" data-val="25">25 min</div>
+        <div class="pill" data-val="30">30 min</div>
+        <div class="pill" data-val="custom">Custom</div>
+      </div>
+      <div class="custom-wrap" id="timerCustomWrap" style="display:none">
+        <label for="timerCustom">Enter minutes (5–120)</label>
+        <input type="number" id="timerCustom" min="5" max="120" value="15" inputmode="numeric"/>
+      </div>
+    </div>
+
+    <div class="summary" id="summary"></div>
+  </div>
+
+  <div class="start">
+    <div class="start-inner">
+      <button class="start-btn" id="startBtn">Start CBT</button>
+      <div class="note">No immediate answers — a full exam-style session with auto-submit when time is up.</div>
+    </div>
+  </div>
+
+<script src="/js/api.js"></script>
+<script>
+(function(){
+  var FALLBACK_SUBJECTS = [
+    'GST 105/111 — Use of English & Study Skills',
+    'GST 102 — Philosophy, Logic & Science',
+    'GST 112 — Nigerian Peoples & Culture'
+  ];
+  var subjects = FALLBACK_SUBJECTS.slice();
+  var unlocked = true;
+
+  function selectPill(group, el){
+    group.querySelectorAll('.pill').forEach(function(p){ p.classList.remove('active'); p.setAttribute('aria-pressed','false'); });
+    el.classList.add('active'); el.setAttribute('aria-pressed','true');
+  }
+  var countPills = document.getElementById('countPills');
+  var timerPills = document.getElementById('timerPills');
+  var countCustomWrap = document.getElementById('countCustomWrap');
+  var timerCustomWrap = document.getElementById('timerCustomWrap');
+
+  countPills.addEventListener('click', function(e){
+    var p = e.target.closest('.pill'); if(!p) return;
+    selectPill(countPills, p);
+    countCustomWrap.style.display = p.dataset.val === 'custom' ? 'block' : 'none';
+    updateSummary();
+  });
+  timerPills.addEventListener('click', function(e){
+    var p = e.target.closest('.pill'); if(!p) return;
+    selectPill(timerPills, p);
+    timerCustomWrap.style.display = p.dataset.val === 'custom' ? 'block' : 'none';
+    updateSummary();
+  });
+  document.getElementById('countCustom').addEventListener('input', updateSummary);
+  document.getElementById('timerCustom').addEventListener('input', updateSummary);
+
+  function getCount(){
+    var a = countPills.querySelector('.pill.active');
+    var v = a ? a.dataset.val : '20';
+    if(v === 'custom'){ v = parseInt(document.getElementById('countCustom').value,10) || 10; }
+    v = parseInt(v,10);
+    return Math.max(10, Math.min(100, v));
+  }
+  function getTimer(){
+    var a = timerPills.querySelector('.pill.active');
+    var v = a ? a.dataset.val : '25';
+    if(v === 'custom'){ v = parseInt(document.getElementById('timerCustom').value,10) || 15; }
+    v = parseInt(v,10);
+    return Math.max(5, Math.min(120, v));
+  }
+  function updateSummary(){
+    var c = getCount(), t = getTimer();
+    document.getElementById('summary').innerHTML =
+      '<span class="chip gold">UNILAG GST</span>' +
+      '<span class="chip">' + c + ' Questions</span>' +
+      '<span class="chip">' + t + ' min timer</span>' +
+      '<span class="chip">Auto-submit</span>';
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function(){
+    if(!unlocked){ window.location.href = '/gst.html'; return; }
+    var btn = this; btn.disabled = true; btn.textContent = 'Starting…';
+    var cfg = {
+      examType: 'gst',
+      subjects: subjects,
+      year: 'random',
+      count: getCount(),
+      timer: getTimer(),
+      showAnswers: false,
+      showExpl: false,
+      allowNav: true,
+      autoSubmit: true
+    };
+    var encoded = btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
+    window.location.href = 'cbt.html?mode=custom&category=gst&config=' + encodeURIComponent(encoded);
+  });
+
+  // Theme + access + subjects
+  (async function init(){
+    try {
+      var subs = await PX.get('/questions/subjects?category=gst');
+      var list = (subs && (subs.subjects || subs)) || [];
+      if (Array.isArray(list) && list.length) {
+        subjects = list.map(function(s){ return typeof s === 'string' ? s : (s.subject || s.name); }).filter(Boolean);
+      }
+    } catch(e){}
+    try {
+      var me = await PX.get('/auth/me');
+      var u = me.user || me;
+      var ents = u.entitlements || [];
+      var gst = ents.find(function(x){ return x.product === 'gst'; });
+      var active = gst && (gst.status === 'manual' || gst.status === 'active');
+      unlocked = !!active;
+      if (!unlocked) { document.getElementById('lockMsg').style.display = 'block'; }
+    } catch(e){}
+    updateSummary();
+  })();
+  updateSummary();
+})();
+</script>
+<script src="/js/bottom-nav.js"></script>
+</body>
+</html>
