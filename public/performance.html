@@ -479,7 +479,7 @@ function filterSessions(mode, tabEl) {
     const initials = ((user.firstName||'')[0]+(user.lastName||'')[0]).toUpperCase()||'--';
     document.querySelectorAll('.sb-av,#sbAv,#topAv').forEach(el => el.textContent = initials);
     document.getElementById('sbUname').textContent = (user.firstName+' '+user.lastName).trim();
-    document.getElementById('sbRole').textContent = (user.examFocus==='oau'?'OAU':'UNILAG')+' Post-UTME · 2026';
+    document.getElementById('sbRole').textContent = (user.examFocus==='gst'?'UNILAG GST · 2026':(user.examFocus==='gst'?'UNILAG GST · 2026':(user.examFocus==='oau'?'OAU':'UNILAG')+' Post-UTME · 2026'));
 
     allSessions = (sessData && sessData.sessions) || [];
     const validSessions = allSessions;

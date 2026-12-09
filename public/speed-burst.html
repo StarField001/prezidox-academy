@@ -386,7 +386,7 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;
     const initials = (((u.firstName||'')[0]||'')+((u.lastName||'')[0]||'')).toUpperCase()||'--';
     document.querySelectorAll('#sbAv,#topAv').forEach(n => n.textContent = initials);
     el('sbUname').textContent = ((u.firstName||'')+' '+(u.lastName||'')).trim();
-    el('sbRole').textContent = (u.examFocus==='oau'?'OAU':'UNILAG')+' Post-UTME · 2026';
+    el('sbRole').textContent = (u.examFocus==='gst'?'UNILAG GST · 2026':(u.examFocus==='gst'?'UNILAG GST · 2026':(u.examFocus==='oau'?'OAU':'UNILAG')+' Post-UTME · 2026'));
   } catch(e) { window.location.href = '/login.html'; }
 })();
 

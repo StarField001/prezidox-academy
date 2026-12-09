@@ -124,7 +124,7 @@ function renderCourse(c){
   contentEl.querySelectorAll('.item').forEach(el => el.addEventListener('click', () => openItem(el)));
 }
 
-function openItem(el){
+async function openItem(el){
   const course = el.dataset.course, file = el.dataset.file, title = el.dataset.title;
   const unlocked = el.dataset.unlocked === 'true';
   const viewer = document.getElementById('viewer');
@@ -138,24 +138,34 @@ function openItem(el){
     pages.innerHTML = '<div class="vmsg"><div style="font-weight:700;color:var(--ink);font-size:16px;margin-bottom:6px">This material is locked</div>Activate GST to read all 15 sessions and the helpful extras.<br><a class="btn-gold" href="/gst.html">Activate GST — ₦1,000</a></div>';
     return;
   }
+  // Guard: if the PDF library did not load, never leave an infinite spinner.
+  if (!window.pdfjsLib){
+    pages.innerHTML = '<div class="vmsg">The reader could not start. Please refresh the page and try again.<br><a class="btn-gold" href="#" onclick="location.reload();return false">Refresh</a></div>';
+    return;
+  }
   pages.innerHTML = '<div class="spin"></div>';
   const url = '/api/gst/materials/' + course + '/' + file;
-  pdfjsLib.getDocument({ url, withCredentials: true }).promise.then(async (pdf) => {
+  const slow = setTimeout(() => {
+    const s = pages.querySelector('.spin');
+    if (s && !pages.querySelector('canvas')) s.insertAdjacentHTML('afterend', '<div class="vmsg" style="padding:8px 0">Still loading… larger notes can take a few seconds.</div>');
+  }, 6000);
+  try {
+    const pdf = await pdfjsLib.getDocument({ url, withCredentials: true }).promise;
     pages.innerHTML = '';
     for (let n = 1; n <= pdf.numPages; n++){
       const page = await pdf.getPage(n);
       const vw = Math.min(pages.clientWidth - 28, 900);
       const base = page.getViewport({ scale: 1 });
-      const scale = vw / base.width;
-      const vp = page.getViewport({ scale: Math.max(scale, 0.3) });
+      const vp = page.getViewport({ scale: Math.max(vw / base.width, 0.3) });
       const canvas = document.createElement('canvas');
       canvas.width = vp.width; canvas.height = vp.height;
       pages.appendChild(canvas);
       await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
     }
-  }).catch(err => {
-    pages.innerHTML = '<div class="vmsg">Could not load this material. Please try again.</div>';
-  });
+    if (!pdf.numPages) pages.innerHTML = '<div class="vmsg">This material appears to be empty.</div>';
+  } catch (err) {
+    pages.innerHTML = '<div class="vmsg">Could not load this material.<br><a class="btn-gold" href="#" onclick="location.reload();return false">Reload</a></div>';
+  } finally { clearTimeout(slow); }
 }
 
 document.getElementById('vclose').addEventListener('click', () => {

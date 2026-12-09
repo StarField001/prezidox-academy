@@ -554,14 +554,22 @@ function renderProfileHeader(user) {
   document.querySelectorAll('.sb-av, #sbAv, #topAv').forEach(el => el.textContent = initials);
   document.getElementById('sbUname').textContent = (fn + ' ' + ln).trim();
   const focus = user.examFocus || 'unilag';
-  document.getElementById('sbRole').textContent = (focus === 'oau' ? 'OAU' : 'UNILAG') + ' Post-UTME · 2026';
+  document.getElementById('sbRole').textContent = (focus === 'gst' ? 'UNILAG GST · 2026' : (focus==='gst'?'UNILAG GST · 2026':(focus==='oau'?'OAU':'UNILAG')+' Post-UTME · 2026'));
+
+  const isGst = focus === 'gst';
+  const gstActive = (user.entitlements || []).some(e => e.product === 'gst' && (e.status === 'manual' || e.status === 'active'));
+  const trialActive = user.trialExpiresAt && new Date(user.trialExpiresAt) > new Date();
 
   const badge = document.getElementById('profBadge');
   badge.style.display = 'inline-flex';
-  if (user.subscription && user.subscription.status === 'active') {
+  if (isGst) {
+    if (gstActive) { badge.className = 'profile-badge subscribed'; badge.textContent = 'GST Activated'; }
+    else if (trialActive) { const hrs = Math.max(0, Math.floor((new Date(user.trialExpiresAt) - Date.now()) / 3600000)); badge.className = 'profile-badge trial'; badge.textContent = 'Trial · ' + hrs + ' hrs remaining'; }
+    else { badge.className = 'profile-badge expired'; badge.textContent = 'GST not activated'; }
+  } else if (user.subscription && user.subscription.status === 'active') {
     badge.className = 'profile-badge subscribed';
     badge.textContent = 'Subscribed · ' + (user.subscription.plan || 'Standard');
-  } else if (user.trialExpiresAt && new Date(user.trialExpiresAt) > new Date()) {
+  } else if (trialActive) {
     const hrs = Math.max(0, Math.floor((new Date(user.trialExpiresAt) - Date.now()) / 3600000));
     badge.className = 'profile-badge trial';
     badge.textContent = 'Trial · ' + hrs + ' hrs remaining';
@@ -569,6 +577,12 @@ function renderProfileHeader(user) {
     badge.className = 'profile-badge expired';
     badge.textContent = 'Trial Expired';
   }
+
+  // Route billing/upgrade to the right place for the user's track.
+  try {
+    const billHref = isGst ? 'gst.html' : 'subscription.html';
+    document.querySelectorAll('a[href="subscription.html"]').forEach(a => { a.setAttribute('href', billHref); });
+  } catch (e) {}
 
   // Fill personal info form
   document.getElementById('firstName').value = fn;

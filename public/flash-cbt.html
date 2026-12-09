@@ -470,6 +470,7 @@ const RESUME_KEY = 'px_cbt_resume';
 const EXAMS = {
   unilag: { name:'UNILAG Post-UTME 2026', abbr:'UL', color:'#0B1F3A', time:30*60, chips:['40 Questions','30 Minutes','Mixed Subjects'] },
   oau:    { name:'OAU Post-UTME 2026', abbr:'OAU', color:'#14532d', time:60*60, chips:['40 Questions','60 Minutes','4 Sections'] },
+  gst:    { name:'UNILAG GST CBT 2026', abbr:'GST', color:'#0B1F3A', time:30*60, chips:['40 Questions','30 Minutes','GST 102/105/112'] },
 };
 
 function el(id){ return document.getElementById(id); }
@@ -495,7 +496,7 @@ function initPreExamScreen() {
   const initials = (((u.firstName||'')[0]||'')+((u.lastName||'')[0]||'')).toUpperCase()||'--';
   document.querySelectorAll('#sbAv,#topAv').forEach(n => n.textContent = initials);
   el('sbUname').textContent = ((u.firstName||'')+' '+(u.lastName||'')).trim();
-  el('sbRole').textContent = (focus==='oau'?'OAU':'UNILAG')+' Post-UTME · 2026';
+  el('sbRole').textContent = (focus==='gst'?'UNILAG GST · 2026':(focus==='gst'?'UNILAG GST · 2026':(focus==='oau'?'OAU':'UNILAG')+' Post-UTME · 2026'));
 
   const logo = el('preExamLogo');
   logo.textContent = exam.abbr;
