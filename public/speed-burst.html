@@ -373,16 +373,13 @@
 // Speed Burst is customizable: the student picks how many questions, and the
 // app derives a suitable per-question time automatically (more questions = tighter pace).
 let TOTAL = 20;
-let TIME_PER_Q = 15;
+// Fixed pace: always 8 seconds per question, no matter how many are picked —
+// Speed Burst is about training raw recall speed under a constant clock.
+const SECONDS_PER_Q = 8;
+let TIME_PER_Q = SECONDS_PER_Q;
 const CIRCUMFERENCE = 226.2; // 2πr, r=36
 
-// Auto-timer: seconds allowed per question, based on the chosen count.
-function perQFor(count){
-  if (count <= 10) return 20;
-  if (count <= 20) return 15;
-  if (count <= 30) return 12;
-  return 10;
-}
+function perQFor(){ return SECONDS_PER_Q; }
 function fmtTotal(secs){
   const m = Math.floor(secs/60), s = secs%60;
   return m ? (m+' min'+(s?' '+s+'s':'')) : (s+'s');

@@ -266,25 +266,31 @@
   }
 
   (async function init(){
-    // subscribed/activated banner after returning from checkout
-    const qp = new URLSearchParams(location.search);
-    if (qp.get('status') === 'failed') showToast('Payment was not completed.', 'error');
+    try {
+      let me = null;
+      try { me = await PX.get('/auth/me'); } catch(e){}
+      if (!me || !me.user){ render({ guest: true }); return; }
 
-    let me = null;
-    try { me = await PX.get('/auth/me'); } catch(e){}
-    if (!me || !me.user){ render({ guest: true }); return; }
+      let status = null, subjects = [];
+      try { status = await PX.get('/payments/status'); } catch(e){}
+      const active = !!(status && status.gst && status.gst.active);
 
-    let status = null, subjects = [];
-    try { status = await PX.get('/payments/status'); } catch(e){}
-    const active = !!(status && status.gst && status.gst.active);
+      if (active){
+        try {
+          const d = await PX.get('/questions/subjects?category=gst');
+          subjects = (d && d.subjects) || [];
+        } catch(e){}
+      }
+      render({ guest: false, active, subjects });
 
-    if (active){
-      try {
-        const d = await PX.get('/questions/subjects?category=gst');
-        subjects = (d && d.subjects) || [];
-      } catch(e){}
+      // Post-checkout feedback — AFTER render, and guarded, so it can never
+      // throw before the activate button is drawn (that was leaving it blank).
+      const qp = new URLSearchParams(location.search);
+      if (qp.get('status') === 'failed') { try { showToast('Payment was not completed.', 'error'); } catch(e){} }
+    } catch (err) {
+      // Never leave the panel stuck on skeletons — always give a way to pay.
+      try { render({ guest: false, active: false, subjects: [] }); } catch(e){}
     }
-    render({ guest: false, active, subjects });
   })();
   </script>
 </body>
