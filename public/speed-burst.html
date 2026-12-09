@@ -373,9 +373,10 @@
 // Speed Burst is customizable: the student picks how many questions, and the
 // app derives a suitable per-question time automatically (more questions = tighter pace).
 let TOTAL = 20;
-// Fixed pace: always 8 seconds per question, no matter how many are picked —
-// Speed Burst is about training raw recall speed under a constant clock.
-const SECONDS_PER_Q = 8;
+// Fixed pace: always 10 seconds per question, no matter how many are picked.
+// 10s keeps strong time pressure while still leaving room to read a 4-option
+// MCQ fairly (8s punishes reading speed on wordy GST / Use of English items).
+const SECONDS_PER_Q = 10;
 let TIME_PER_Q = SECONDS_PER_Q;
 const CIRCUMFERENCE = 226.2; // 2πr, r=36
 
