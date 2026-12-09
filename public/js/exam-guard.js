@@ -46,12 +46,12 @@
   }
   if (watermark) {
     var wm = encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200">' +
-      '<text x="20" y="120" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" ' +
-      'fill="#0B1F3A" transform="rotate(-28 170 100)">PrezidoxAcademy.com</text></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320">' +
+      '<text x="30" y="190" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" ' +
+      'fill="#0B1F3A" transform="rotate(-28 260 160)">prezidoxacademy.com</text></svg>'
     );
     css +=
-      '.px-watermark{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.06;' +
+      '.px-watermark{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.09;' +
       'background-image:url("data:image/svg+xml,' + wm + '");background-repeat:repeat;background-position:center}' +
       '@media print{body{display:none!important}}';
   }
