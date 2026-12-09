@@ -329,7 +329,15 @@ const TOPIC    = params.get('topic') || '';
 
 let customConfig = {};
 if (MODE === 'custom' && params.get('config')) {
-  try { customConfig = JSON.parse(atob(params.get('config'))); } catch {}
+  try {
+    // Setups encode as btoa(unescape(encodeURIComponent(json))) — decode with the
+    // matching inverse so UTF-8 chars (e.g. the "—" in GST course names) survive.
+    // Without decodeURIComponent(escape()), the em-dash becomes mojibake, the
+    // subject no longer matches the DB, and the exam loads 0 questions.
+    const raw = atob(params.get('config'));
+    try { customConfig = JSON.parse(decodeURIComponent(escape(raw))); }
+    catch (e) { customConfig = JSON.parse(raw); }
+  } catch {}
 }
 
 /* Mode settings */
