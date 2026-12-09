@@ -162,6 +162,24 @@ async function activateSubscription(paystackData) {
   const planConfig = getPlan(plan);
   if (!planConfig) throw new Error(`Unknown plan: ${plan}`);
 
+  // Defence-in-depth: confirm the amount actually paid meets the plan price.
+  // Activation already requires a Paystack-verified 'success' (server-to-server,
+  // never trusting the browser) and a signed webhook — this guards the remaining
+  // edge: refuse to activate on a short/partial payment. Expected price mirrors
+  // the admin-configurable price used at /initialize.
+  let expectedKobo = planConfig.amount;
+  try {
+    const { getSettings } = require('./settings');
+    const s = await getSettings();
+    const naira = Number(s && s.subscriptionPrices && s.subscriptionPrices[plan]);
+    if (Number.isInteger(naira) && naira >= 100 && naira <= 500000) expectedKobo = naira * 100;
+  } catch (e) { /* fall back to planConfig.amount */ }
+  const paidKobo = Number(amount) || 0;
+  if (paidKobo < expectedKobo) {
+    console.error(`[PAYMENT] Refusing activation: paid ${paidKobo} < expected ${expectedKobo} for plan ${plan}, ref ${reference}, user ${userId}`);
+    throw new Error('Payment amount does not match plan price.');
+  }
+
   // Standalone add-ons (e.g. GST) activate an Entitlement, not a Subscription.
   if (planConfig.entitlement) {
     const data = {
