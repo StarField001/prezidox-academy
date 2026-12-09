@@ -1,0 +1,49 @@
+// Fast bulk loader for topic-drill GST questions.
+// Reads all *.json in td/, inserts as published gst questions, skips existing by (subject, question text).
+const fs = require('fs');
+const path = require('path');
+const DBURL = fs.readFileSync('/Users/mac/Desktop/prezidox-academy/backend/.env','utf8').match(/DATABASE_URL="?([^"\n]+)"?/)[1];
+const { PrismaClient } = require('/Users/mac/Desktop/prezidox-academy/backend/node_modules/@prisma/client');
+const prisma = new PrismaClient({ datasources:{ db:{ url:DBURL }}});
+
+const DIR = '/private/tmp/claude-501/s/928037648025/scratchpad/td';
+function genId(){const c='abcdefghijklmnopqrstuvwxyz0123456789';let r='';for(let i=0;i<10;i++)r+=c[Math.floor(Math.random()*c.length)];return 'q_'+r;}
+
+(async()=>{
+  const files = fs.readdirSync(DIR).filter(f=>f.endsWith('.json'));
+  let rows = [];
+  for (const f of files){
+    const arr = JSON.parse(fs.readFileSync(path.join(DIR,f),'utf8'));
+    arr.forEach(q=>rows.push(q));
+  }
+  console.log('authored rows in files:', rows.length);
+
+  // existing gst question texts to skip dupes
+  const existing = await prisma.question.findMany({ where:{category:'gst'}, select:{ subject:true, question:true }});
+  const seen = new Set(existing.map(e=>e.subject+'\u0000'+e.question));
+  const data = [];
+  for (const q of rows){
+    const req=['subject','topic','question','optionA','optionB','optionC','optionD','answer','explanation'];
+    if (req.some(k=>!q[k]||String(q[k]).trim()==='') || !['A','B','C','D'].includes(q.answer)) continue;
+    const key=q.subject+'\u0000'+q.question;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    data.push({ id:genId(), category:'gst', subject:q.subject, topic:q.topic, year:null,
+      question:q.question, optionA:q.optionA, optionB:q.optionB, optionC:q.optionC, optionD:q.optionD,
+      answer:q.answer, explanation:q.explanation, difficulty:q.difficulty||'medium',
+      isBattleReady:true, isSpeedReady:false, published:true, source:q.source||'gst-materials-td' });
+  }
+  console.log('new to insert:', data.length);
+  // insert in batches of 200
+  let created=0;
+  for (let i=0;i<data.length;i+=200){
+    const batch=data.slice(i,i+200);
+    const r=await prisma.question.createMany({ data:batch, skipDuplicates:true });
+    created+=r.count;
+  }
+  console.log('inserted:', created);
+  // per-topic counts
+  const byTopic = await prisma.$queryRawUnsafe(`SELECT subject, topic, COUNT(*)::int c FROM "Question" WHERE category='gst' AND source LIKE 'gst-materials%' GROUP BY subject, topic ORDER BY subject, topic`);
+  console.log('TD topic counts:'); byTopic.forEach(r=>console.log('  ['+r.subject.split('—')[0].trim()+'] '+r.topic+': '+r.c));
+  await prisma.$disconnect();
+})().catch(e=>{console.error(e.message);process.exit(1)});
