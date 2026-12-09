@@ -267,8 +267,14 @@
 
   (async function init(){
     try {
+      // gst.html is PUBLIC (it has a guest state). Check auth with a RAW fetch,
+      // not PX.get — PX auto-redirects to /login.html on 401, which would bounce
+      // every logged-out visitor off this page. Here a 401 just means "guest".
       let me = null;
-      try { me = await PX.get('/auth/me'); } catch(e){}
+      try {
+        const r = await fetch('/api/auth/me', { credentials: 'include' });
+        if (r.ok) me = await r.json();
+      } catch(e){}
       if (!me || !me.user){ render({ guest: true }); return; }
 
       let status = null, subjects = [];
