@@ -207,12 +207,21 @@ router.post('/reset-password', async (req, res, next) => {
 // ─── GOOGLE OAUTH ─────────────────────────────────────
 const { OAuth2Client } = require('google-auth-library');
 
+// Build the OAuth callback URL from the ACTUAL origin the user is on, so the
+// redirect_uri is always correct whether we're on the Railway URL or the custom
+// domain — and never points at a stale/expired host from an env var.
+function googleRedirectUri(req) {
+  const proto = req.protocol; // trust proxy is on → https on Railway
+  const host  = req.get('host');
+  return `${proto}://${host}/api/auth/google/callback`;
+}
+
 // Step 1: Redirect user to Google's consent screen
 router.get('/google', (req, res) => {
   const clientId     = process.env.GOOGLE_CLIENT_ID;
-  const redirectUri  = process.env.GOOGLE_CALLBACK_URL;
-  if (!clientId || !redirectUri) {
-    return res.redirect('/signup.html?error=google_not_configured');
+  const redirectUri  = googleRedirectUri(req);
+  if (!clientId) {
+    return res.redirect('/login.html?error=google_not_configured');
   }
   const params = new URLSearchParams({
     client_id:     clientId,
@@ -230,12 +239,12 @@ router.get('/google/callback', async (req, res, next) => {
   try {
     const { code, error } = req.query;
     if (error || !code) {
-      return res.redirect('/signup.html?error=google_cancelled');
+      return res.redirect('/login.html?error=google_cancelled');
     }
 
     const clientId     = process.env.GOOGLE_CLIENT_ID;
     const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-    const redirectUri  = process.env.GOOGLE_CALLBACK_URL;
+    const redirectUri  = googleRedirectUri(req);
 
     // Exchange authorization code for tokens
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
@@ -252,7 +261,7 @@ router.get('/google/callback', async (req, res, next) => {
     const tokenData = await tokenRes.json();
     if (tokenData.error) {
       console.error('[GOOGLE_OAUTH] Token error:', tokenData.error);
-      return res.redirect('/signup.html?error=google_token_failed');
+      return res.redirect('/login.html?error=google_token_failed');
     }
 
     // Verify the ID token and extract user info
@@ -265,7 +274,7 @@ router.get('/google/callback', async (req, res, next) => {
     const { email: googleEmail, given_name, family_name, sub: googleId, picture } = payload;
 
     if (!googleEmail) {
-      return res.redirect('/signup.html?error=google_no_email');
+      return res.redirect('/login.html?error=google_no_email');
     }
 
     // Find or create the user
@@ -308,7 +317,7 @@ router.get('/google/callback', async (req, res, next) => {
     res.redirect('/dashboard.html');
   } catch (err) {
     console.error('[GOOGLE_OAUTH] Error:', err.message);
-    res.redirect('/signup.html?error=google_failed');
+    res.redirect('/login.html?error=google_failed');
   }
 });
 
