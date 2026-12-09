@@ -126,12 +126,19 @@ router.post('/profile-setup', requireAuth, async (req, res, next) => {
     }
 
     // ── 3. Update User ──
+    // GST has no free trial (it's a one-time paid activation). If a trial was
+    // stamped at first login before the student chose GST, clear it so no trial
+    // banner/countdown/email ever shows for a GST account.
+    const trialFields = examFocus === 'gst'
+      ? { trialStartedAt: null, trialExpiresAt: null }
+      : {};
     const updatedUser = await prisma.user.update({
       where: { id: userId },
       data: {
         examFocus,
         selectedSubjects,
         profileComplete: true,
+        ...trialFields,
       },
       select: {
         id:              true,

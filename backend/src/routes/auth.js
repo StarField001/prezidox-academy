@@ -111,9 +111,11 @@ router.post('/login', authLimiter, async (req, res, next) => {
       return res.status(401).json({ error: 'Incorrect email or password.' });
     }
 
-    // Start trial on first login
+    // Start trial on first login — but NOT for GST users. GST is a one-time
+    // paid activation (₦1,000 entitlement) with no free trial, so a trial here
+    // would wrongly imply free access and confuse GST students.
     let updatedUser = user;
-    if (!user.trialStartedAt) {
+    if (!user.trialStartedAt && user.examFocus !== 'gst') {
       const trialStart  = new Date();
       const trialDuration = await getTrialHours();
       const trialExpiry = new Date(trialStart.getTime() + trialDuration * 60 * 60 * 1000);
