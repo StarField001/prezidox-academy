@@ -60,6 +60,9 @@
     'display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9999px;border:1px solid rgba(255,255,255,.18);' +
     'background:rgba(11,31,58,.92);color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(11,31,58,.28)}' +
     '.px-report-btn:hover{background:#132c52}' +
+    // When the shared mobile bottom nav is visible (mobile, not in an active exam),
+    // lift the Report button above it so it never overlaps the Profile tab.
+    '@media(max-width:960px){body:not(.exam-active) .px-report-btn{bottom:calc(72px + env(safe-area-inset-bottom))}}' +
     '.px-report-ov{position:fixed;inset:0;z-index:2147483300;display:none;align-items:center;justify-content:center;' +
     'background:rgba(11,31,58,.55);backdrop-filter:blur(2px);padding:18px}' +
     '.px-report-ov.show{display:flex}' +
